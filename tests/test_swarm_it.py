@@ -1,0 +1,160 @@
+"""Offline regression tests for the swarm-it launcher. Never use real accounts."""
+import importlib.util
+import json
+import os
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import Mock, patch
+
+SCRIPT = Path(__file__).resolve().parents[1] / "skills/swarm-it/scripts/swarm.py"
+spec = importlib.util.spec_from_file_location("swarm_it", SCRIPT)
+swarm = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(swarm)
+
+
+class SwarmTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name).resolve()
+        self.plan = self.root / "ctl/plan.json"
+        self.plan.parent.mkdir()
+        self.out = self.plan.parent / "run"
+        self.exe = self.binary("cursor-agent")
+        self.jobs = []
+        for name in ("ui", "api"):
+            work = self.root / name
+            work.mkdir()
+            self.jobs.append(dict(id=name, cwd=str(work), agent="cursor", model="sim", kind="functional",
+                                  brief="check spaces & $(echo nope) 中文"))
+        self.data = dict(approved={"cursor": str(self.exe)}, jobs=self.jobs, confirmed=True)
+
+    def binary(self, name):
+        path = self.root / (name + (".exe" if os.name == "nt" else ""))
+        path.touch()
+        path.chmod(0o700)
+        return path
+
+    def write(self):
+        self.plan.write_text(json.dumps(self.data), encoding="utf-8")
+
+    def test_scan_does_not_launch_candidates(self):
+        with patch.object(swarm.subprocess, "Popen") as popen, \
+                patch.object(swarm.shutil, "which", return_value=str(self.exe)):
+            result = swarm.scan()
+            self.assertIn(str(self.exe), [p["path"] for p in result["candidates"]])
+            popen.assert_not_called()
+
+    def test_confirmed_pool_and_atomic_preflight(self):
+        with patch.object(swarm.subprocess, "Popen") as start:
+            for value in (False, None, 1, "true"):
+                self.data["confirmed"] = value
+                self.write()
+                with self.assertRaises(ValueError):
+                    swarm.run(self.plan)
+            self.data["confirmed"] = True
+            self.jobs[1]["agent"] = "devin"
+            self.write()
+            with self.assertRaisesRegex(ValueError, "unapproved"):
+                swarm.run(self.plan)
+            start.assert_not_called()
+            self.assertFalse(self.out.exists())
+
+    def test_path_scope_duplicate_and_invalid_inputs(self):
+        for field, value in [("id", "../escape"), ("id", "UI"), ("model", "--other"),
+                             ("brief", " "), ("brief", "bad\0"), ("cwd", str(self.root)),
+                             ("cwd", self.jobs[0]["cwd"]), ("cwd", str(self.plan.parent))]:
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                jobs = [self.jobs[0], dict(self.jobs[1], **{field: value})]
+                swarm.prepare(dict(self.data, jobs=jobs), self.out)
+        self.data["approved"]["cursor"] = str(self.binary("devin"))
+        with self.assertRaisesRegex(ValueError, "mismatch"):
+            swarm.prepare(self.data, self.out)
+
+    def test_ui_requires_sample_before_any_launch(self):
+        job = self.jobs[1]
+        job["kind"] = "ui"
+        sample = self.root / "design v1.html"
+        with patch.object(swarm.subprocess, "Popen") as start:
+            for path in ("", str(sample), str(self.root)):
+                job["sample"] = path
+                with self.assertRaisesRegex(ValueError, "UI sample"):
+                    swarm.prepare(self.data, self.out)
+            sample.touch()
+            job["sample"] = str(sample)
+            self.write()
+            with self.assertRaisesRegex(ValueError, "UI sample"):
+                swarm.run(self.plan)
+            start.assert_not_called()
+            self.assertFalse(self.out.exists())
+        sample.write_text("<button>Retry</button>", encoding="utf-8")
+        batch = swarm.prepare(self.data, self.out)
+        self.assertIn(str(sample), batch[1][1][-1])
+        self.assertNotIn(str(sample), batch[0][1][-1])
+
+    def test_ambiguous_alias_is_not_assumed_to_be_cursor(self):
+        with tempfile.TemporaryDirectory(prefix="grok-") as folder:
+            alias = Path(folder) / ("agent.exe" if os.name == "nt" else "agent")
+            alias.touch()
+            alias.chmod(0o700)
+            self.data["approved"]["cursor"] = str(alias)
+            with self.assertRaisesRegex(ValueError, "ambiguous"):
+                swarm.prepare(self.data, self.out)
+
+    def test_cli_selection_and_default_model(self):
+        for agent, exe, options in [
+            ("opencode", "opencode-cli", ["run", "--model", "sim"]),
+            ("devin", "devin", ["--model", "sim", "--permission-mode", "accept-edits", "-p"]),
+            ("codex", "codex", ["exec", "--model", "sim", "--sandbox", "workspace-write"]),
+            ("qoder", "qoderclicn", ["--model", "sim", "--permission-mode", "default", "-p"]),
+            ("zcode", "zcode", ["--mode", "guarded", "--prompt"]),
+        ]:
+            with self.subTest(agent=agent):
+                entry = dict(self.jobs[0], agent=agent)
+                data = dict(self.data, approved={agent: str(self.binary(exe))}, jobs=[entry])
+                if agent == "zcode":
+                    with self.assertRaises(ValueError):
+                        swarm.prepare(data, self.out)
+                    entry["model"] = "@default"
+                argv = swarm.prepare(data, self.out)[0][1]
+                self.assertEqual(argv[1:-1], options)
+                self.assertTrue(argv[-1].endswith(entry["brief"]))
+
+    def test_poll_only_running_workers_and_never_replay(self):
+        self.write()
+        first, second = Mock(pid=10), Mock(pid=20)
+        first.poll.side_effect = [None, 0]
+        second.poll.side_effect = [3]
+        events = []
+
+        def tick(delay):
+            self.assertEqual(delay, 300)
+            states = json.loads((self.out / "state.json").read_text())["jobs"]
+            events.append([s["status"] for s in states])
+
+        with patch.object(swarm.subprocess, "Popen", side_effect=[first, second]) as launch, \
+                patch.object(swarm.time, "sleep", side_effect=tick):
+            self.assertEqual(swarm.run(self.plan), {"ui": 0, "api": 3})
+            with self.assertRaises(FileExistsError):
+                swarm.run(self.plan)
+            self.assertEqual(launch.call_count, 2)
+            for call in launch.call_args_list:
+                self.assertFalse(call.kwargs["shell"])
+                self.assertIs(call.kwargs["stdin"], swarm.subprocess.DEVNULL)
+            self.assertEqual(events, [["running", "running"], ["running", "exited"]])
+            self.assertEqual([m[0] for m in first.method_calls], ["poll", "poll"])
+            self.assertEqual([m[0] for m in second.method_calls], ["poll"])
+
+    def test_launch_error_does_not_drop_another_worker(self):
+        self.write()
+        worker = Mock(pid=11)
+        worker.poll.return_value = 0
+        with patch.object(swarm.subprocess, "Popen", side_effect=[worker, OSError(13, "denied")]), \
+                patch.object(swarm.time, "sleep") as sleep:
+            self.assertEqual(swarm.run(self.plan), {"ui": 0, "api": "launch_failed"})
+            sleep.assert_called_once_with(300)
+
+
+if __name__ == "__main__":
+    unittest.main()
