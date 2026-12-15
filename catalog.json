@@ -1171,6 +1171,24 @@
       "verification": "entry-content-read; execution not tested"
     },
     {
+      "id": "swarm-it",
+      "kind": "local",
+      "entry": "skills/swarm-it/SKILL.md",
+      "description": "主模型设计与验收，外部开发 Agent 分工实现，每五分钟静默检查",
+      "requires": [
+        "local-device-access",
+        "external-coding-agent",
+        "user-selection",
+        "blocking-wait",
+        "acceptance-tools",
+        "ui-prototype-and-interaction-when-applicable",
+        "optional-python3.9+"
+      ],
+      "status": "active",
+      "provenance": "user-maintained-original",
+      "license": "not-granted"
+    },
+    {
       "id": "tech-review",
       "kind": "local",
       "entry": "skills/tech-review/SKILL.md",
