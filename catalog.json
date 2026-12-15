@@ -1174,7 +1174,7 @@
       "id": "swarm-it",
       "kind": "local",
       "entry": "skills/swarm-it/SKILL.md",
-      "description": "主模型设计与验收，外部开发 Agent 分工实现，每五分钟静默检查",
+      "description": "主模型定验收条件，外部 Agent 开发并实测，功能只审报告，UI/UX 亲验",
       "requires": [
         "local-device-access",
         "external-coding-agent",

@@ -71,7 +71,7 @@ https://github.com/Arragon/skill-hub/blob/main/ENTRY.md
 | [$product-review](skills/product-review/SKILL.md) | 产品与商业方案审查 | 本地技能 |
 | [$project-plan-audit](skills/project-plan-audit/SKILL.md) | 项目计划与实现进度对账 | 本地技能 |
 | [$razor](skills/razor/SKILL.md) | 收敛假设与简化方案 | 本地技能 |
-| [$swarm-it](skills/swarm-it/SKILL.md) | 主模型设计与验收，外部开发 Agent 分工实现，每五分钟静默检查 | 本地技能 |
+| [$swarm-it](skills/swarm-it/SKILL.md) | 主模型定验收条件，外部 Agent 开发并实测，功能只审报告，UI/UX 亲验 | 本地技能 |
 | [$tech-review](skills/tech-review/SKILL.md) | 技术方案与架构审查 | 本地技能 |
 | [$think-twice](skills/think-twice/SKILL.md) | 独立的第二轮推理审查 | 本地技能 |
 | [$ui-ux-design-suite](skills/ui-ux-design-suite/SKILL.md) | 完整 UI/UX 设计与整改编排 | 本地技能 |
