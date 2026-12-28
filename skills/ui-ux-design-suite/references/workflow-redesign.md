@@ -52,7 +52,7 @@ Do not ask about details that can be safely decided from established project con
 
 ## Phase 5 — Reference research
 
-Find 2–4 mature references for the **specific problems**, not simply visually attractive products. For each reference record:
+Consult relevant examples only when they could change a decision about a specific problem. For each reference record:
 
 - the pattern;
 - why it works for the target task;
@@ -65,7 +65,7 @@ If the audit found flow/IA defects, fix journey/IA first. Otherwise preserve the
 
 ## Phase 7 — Preview
 
-Create the cheapest credible preview:
+When the direction remains open, create the cheapest credible preview:
 
 - wireframe for structure;
 - HTML/CSS sandbox for layout/visual rhythm;
@@ -74,7 +74,7 @@ Create the cheapest credible preview:
 
 Use realistic content and important states.
 
-**Approval gate:** user approves one direction before production UI changes.
+Use [preview decisions](artifacts-and-gates.md). Honor any requested review. Reuse a settled direction and existing implementation authorization.
 
 ## Phase 8 — Implementation
 

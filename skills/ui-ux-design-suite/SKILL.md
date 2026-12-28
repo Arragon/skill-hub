@@ -1,287 +1,34 @@
 ---
 name: ui-ux-design-suite
-description: "End-to-end UI/UX design and redesign orchestration for new products and existing interfaces. Use when the user asks to design, redesign, audit, improve, prototype, implement, or validate a product UI/UX. Prefer recognized specialist skills already available in the current environment (Intent, Product Design, Impeccable, Taste, frontend-design, UI UX Pro Max, Emil motion skills, Figma, Vercel web-design-guidelines/react-best-practices, etc.); when a needed specialist is absent or unusable, execute this suite's matching internal fallback playbook. Always diagnose before changing production UI, resolve material uncertainties with the user, prototype before medium/high-impact implementation, map shared-component/regression risk, and finish with bounded QA."
+description: "面向新界面、存量改版、局部修正和专项审计，按任务选择内置流程，检查完整操作路径、布局稳定性和共享组件回归。"
 ---
 
-# UI/UX Design Suite
+# UI/UX 设计与验收
 
-## Role
+先确定用户要审计、设计、样稿还是实际改动。审计交付问题、证据与优先级，设计交付可判断方向的成果，要求实现才改生产代码。明确的范围、批准的方向、现有功能与数据契约优先于通用设计建议。
 
-You are the orchestration layer for complete UI/UX work. You own the process, gates, sequencing, and evidence. Specialist skills may own individual stages, but they do not override this suite's gates or the project's sources of truth.
+## 选一条工作路径
 
-This suite supports two primary modes:
+检查产品约束、设计决策、真实页面或可用截图、路由、组件、样式变量、数据状态和相关测试。看清用户从哪里来、做什么、怎样确认结果、出错如何恢复。无法运行时标明哪些判断来自静态证据。
 
-1. **Zero-to-one UI/UX design** — establish product/UX direction, flow, information architecture, wireframes, visual system, prototype, implementation, hardening, and QA.
-2. **Existing-product redesign** — understand current behavior, audit real flows, identify high-impact issues, map shared-component/regression risk, align with the user, prototype the proposed change, then implement and verify without breaking established behavior.
+| 任务 | 需要读取的资料与边界 |
+| --- | --- |
+| 新产品或新流程 | 读[新设计](references/workflow-zero-to-one.md)，先解决流程、内容层级和关键状态，再确定视觉方向。 |
+| 已有产品改版 | 读[改版](references/workflow-redesign.md)，先复现主要问题，明确保留的操作、术语、入口和数据语义。 |
+| 局部且低风险 | 按[局部修改](references/workflow-small-change.md)检查影响和回归。发现传播风险再扩大分析，不扩大授权范围。 |
+| 专项任务 | 按[专项索引](references/capability-routing.md)只读相关手册，围绕指定流程交付。 |
 
-A small-change fast path exists only when the change is genuinely local and low-risk.
+本套件的 `references/fallback-*.md` 是可直接执行的内部资料，按需读取。涉及具体专项但不清楚对应文件时查索引。无需枚举已安装技能。只有用户明确指定其他技能时才按仓库入口加载，协作见[分工](references/external-skill-adapters.md)。同一阶段只采用一个主视觉方向。缺少指定技能时报告缺口，能独立完成的套件工作继续，不把内置工作说成外部技能结果。
 
-## Non-negotiable principles
+## 决定如何改
 
-1. **User intent and product truth outrank generic design advice.** Authority order:
-   explicit current user request → PRODUCT.md/product facts → DESIGN.md/design decisions → current components/tokens/behavior contracts → chosen primary specialist → other advisors/best practices.
-2. **Diagnose before production edits.** Never begin a redesign by changing CSS or components before understanding the task, current flow, and impact surface.
-3. **Resolve material uncertainty before implementation.** Ask only questions whose answers could change flow, scope, architecture, shared-component propagation, design direction, or acceptance criteria. Provide a recommended default with each question.
-4. **Prototype before medium/high-impact production changes.** Use the cheapest suitable preview: wireframe, simple local HTML/CSS, an available design canvas/Figma surface, or a lightweight interactive prototype. Obtain user approval before touching production UI.
-5. **One generative visual authority per stage.** Do not let Impeccable, Taste, frontend-design, Product Design ideation, and UI UX Pro Max independently redesign the same surface at the same time.
-6. **Reuse before rebuilding.** Reuse project components, tokens, patterns, maintained libraries, and license-compatible accessible primitives. Do not create a parallel design system.
-7. **Shared-component changes require an impact map.** Decide explicitly whether a change is global/systemic or local/variant-specific before editing a shared primitive.
-8. **Functionality is part of design correctness.** Loading, empty, error, disabled, success, keyboard, responsive, accessibility, realistic content, and recovery states are not optional polish.
-9. **Verification is bounded.** Use one normal inspect/fix pass and at most one confirmation pass unless a concrete blocker remains. Do not enter endless polish loops.
-10. **Do not silently broaden scope.** Preserve product semantics, data compatibility, routes, existing behavior, and unrelated screens unless the user explicitly approves broader change.
+- 重大方向未定时，按[样稿与决策](references/artifacts-and-gates.md)用能解决分歧的最低成本样稿。先展示关键路径、状态和取舍。方向已明确且获准实施时直接推进，沿用现有样板或在实现中先验证代表性页面。尊重用户指定的等待节点。
+- 改共享组件或全局变量先读[传播与回归](references/component-regression.md)，查明其他使用位置。系统性问题改公共实现，页面特例优先组合或局部变体。先验证代表性实例，再批量应用。
+- 选择控件时看候选数量、操作频率、选择成本和核对方式。检查二三级页面、弹层、折叠区、输入反馈及菜单展开状态。信息密集、复杂选择或异步更新的任务读[操作与布局手册](references/UI-Design-manual.md)。
+- 复用既有设计系统和可访问组件。用真实内容形态检查主次、留白、密度、排版、色彩和交互。产品工具优先可读与效率。关键条件、可访问名称、错误恢复和不可逆后果须可见或可感知，不能只靠颜色或悬停。
 
-## Stage 0 — Capability discovery: external-first, fallback-second
+## 按交付内容验收
 
-Before deciding how to execute a stage, inspect the skills/tools/plugins the current harness actually exposes. Do not infer availability from this file, from the reference manual, or from memory.
+实现或可交互样稿按[操作验收](references/fallback-ui-ux-qa.md)核对。覆盖主流程、失败恢复、常规与边界数据、目标视口、键盘焦点、触屏和减少动态效果等适用项。布局稳定是硬要求，尤其检查页面切换、加载和局部更新期间的导航、工具栏与操作目标。意外跳动要修复并复验。
 
-For every required stage:
-
-1. Look for a recognized specialist that matches the exact stage.
-2. Confirm that it is usable in the current surface. An installed skill that only works in another mode counts as unavailable here.
-3. If usable, invoke it and apply this suite's input/output contract around it.
-4. If missing, ambiguous, blocked, or unsuitable, load the matching fallback in `references/fallback-*.md` and execute that procedure.
-5. Do **not** auto-install missing external skills unless the user explicitly asks for installation.
-6. Never claim an external skill was used when it was not actually available and invoked.
-
-Read `references/capability-routing.md` before routing. Read `references/external-skill-adapters.md` when an external specialist is selected.
-
-## Stage 1 — Classify the request
-
-Classify into one of these routes before editing:
-
-- **A. Zero-to-one:** new product, new substantial feature, new visual system, or screen family with unresolved UX.
-- **B. Existing redesign:** an existing interface/flow needs UX/UI improvement or substantial visual change.
-- **C. Small change:** local correction with no meaningful effect on flow, IA, behavior contracts, shared-component output, or design-system semantics.
-- **D. Specialist-only:** e.g. accessibility audit, animation review, responsive adaptation, or UX copy where the surrounding design is already settled.
-
-When uncertain between A and B, treat an existing working interface as B. When uncertain between C and B, choose B unless all low-risk conditions in `references/workflow-small-change.md` are satisfied.
-
-## Stage 2 — Establish project context
-
-Load `references/fallback-ui-ux-context.md` unless an available external specialist already performs equivalent context initialization.
-
-At minimum inspect what exists and is relevant:
-
-- PRODUCT.md / product documentation
-- DESIGN.md / design decisions
-- routes and navigation
-- current rendered screens or screenshots
-- design tokens / CSS variables / theme
-- component primitives and shared components
-- state/data semantics and important API contracts
-- tests/stories/snapshots where they encode behavior
-- neighboring surfaces that establish conventions
-
-Do not redesign during context discovery.
-
-## Stage 3 — Clarify only material unknowns
-
-Load `references/fallback-ui-ux-clarify.md` whenever a material unknown remains.
-
-For an **existing redesign**, first identify the most important problems from evidence, then present those findings and ask the smallest number of directional questions. Do not ask the user to diagnose the UI for you.
-
-For **zero-to-one**, clarify the intended user, core task, success condition, platform/surface, critical constraints, and whether the user has a strong reference or visual direction only when those facts cannot be inferred.
-
-Do not proceed into irreversible or broad implementation with unresolved material questions.
-
-## Route A — Zero-to-one full workflow
-
-Read `references/workflow-zero-to-one.md`, then execute the necessary stages in order. Skip a stage only when its decision is already settled and evidenced.
-
-Default sequence:
-
-1. Context
-2. Material clarification
-3. User/problem/reference research
-4. Product/UX strategy
-5. End-to-end journey / task flow
-6. Information architecture / navigation
-7. Wireframe / low-fidelity screen structure
-8. **User checkpoint: UX structure**
-9. Visual direction
-10. Design system / tokens / component language
-11. Preview prototype or visual demo
-12. **User checkpoint: visual/interaction direction**
-13. Freeze implementation contract
-14. Production implementation
-15. Edge-case hardening + responsive + accessibility + localization concerns
-16. UX writing/onboarding/accessibility/responsive specialists as needed
-17. Purposeful motion only if warranted
-18. Define measurement/validation when the outcome should be observed after release
-19. Design/functional/regression QA
-20. Handoff and durable documentation
-
-Preferred external specialists by stage are defined in `references/capability-routing.md`. When absent, load the corresponding internal fallback playbook.
-
-## Route B — Existing-product redesign full workflow
-
-Read `references/workflow-redesign.md`.
-
-Default sequence:
-
-1. Context and current-state capture
-2. Audit the actual user flow / screen family
-3. Shared-component and regression impact map
-4. Rank the highest-impact problems
-5. **User checkpoint: problems, scope, and material choices**
-6. Research mature references for the specific problems
-7. Resolve journey / IA only if the audit found structural UX defects
-8. Wireframe or structural prototype
-9. Visual direction only to the degree needed
-10. Preview demo with realistic content/states
-11. **User checkpoint: approve one direction**
-12. Freeze implementation contract
-13. Implement with explicit shared-component propagation rules
-14. Harden edge states / accessibility / responsive behavior
-15. Regression + visual QA + smoke test
-16. Update durable design decisions and handoff notes
-
-**No medium/high-impact production UI edits before the preview is approved.**
-
-## Route C — Small-change fast path
-
-Read `references/workflow-small-change.md` and use it only if all low-risk conditions hold.
-
-Even on the fast path:
-
-- inspect the affected implementation first;
-- determine whether the target is shared;
-- preserve behavior;
-- run targeted verification;
-- do not smuggle in a redesign.
-
-If a material question or wider impact appears, immediately promote the task to Route B.
-
-## Route D — Specialist-only work
-
-Use the narrowest relevant external specialist if available. Otherwise load the matching internal fallback playbook. Do not force the full design lifecycle when the product/UX direction is already settled and the requested task is genuinely isolated.
-
-Examples:
-
-- Accessibility → Intent include / Impeccable audit / Vercel guidelines, else `ui-ux-accessibility` + `ui-ux-qa`.
-- Motion → Emil motion skills / Impeccable animate, else `ui-ux-motion`.
-- UX copy → Intent articulate / Impeccable clarify, else `ui-ux-copy`.
-- Onboarding/first run → Intent journey/articulate/include + Impeccable onboard, else `ui-ux-onboarding`.
-- Responsive/cross-platform adaptation → Impeccable adapt / Intent transpose, else `ui-ux-responsive`.
-- UI performance → Impeccable optimize / React best-practices, else `ui-ux-performance`.
-- UX measurement → Intent measure or analytics specialist when available, else `ui-ux-measure`.
-
-## External specialist ownership rules
-
-Read `references/external-skill-adapters.md`. Core rules:
-
-- **Intent** owns UX structure when available: strategize, investigate, journey, organize, wireframe, articulate, evaluate, fortify, include, transpose, localize, measure, specify.
-- **Product Design** is strong for research, screenshot-grounded audit, visual ideation, prototypes, image/url-to-code, and design QA when the current ChatGPT surface supports it.
-- **Impeccable** is the default existing-product UI craft/refinement/implementation specialist when available.
-- **Taste** is a bounded visual-personality specialist, especially for landing pages or deliberate visual upgrades; it must not redefine product semantics or IA unless explicitly asked.
-- **frontend-design** may serve as the single visual + frontend implementation authority for a stage when available and appropriate.
-- **UI UX Pro Max** is primarily a design-system/visual-direction research tool for new products or missing design systems.
-- **Emil skills** own specialist motion/prototyping work when present.
-- **Figma/design-canvas tools** may be used for preview/design-system work when available; never require paid-only capabilities when a local HTML/CSS or existing free surface can satisfy the preview goal.
-- **Vercel web-design-guidelines** and **react-best-practices** are quality gates, not visual art direction.
-
-If two specialists could generate the visual direction, select one based on the surface and task. Others may critique after a direction exists but may not independently regenerate it in the same stage.
-
-## Fallback subskills
-
-When a required external specialist is unavailable, load the narrowest matching fallback:
-
-- `references/fallback-ui-ux-context.md`
-- `references/fallback-ui-ux-clarify.md`
-- `references/fallback-ui-ux-research.md`
-- `references/fallback-ui-ux-strategy.md`
-- `references/fallback-ui-ux-journey.md`
-- `references/fallback-ui-ux-ia.md`
-- `references/fallback-ui-ux-audit.md`
-- `references/fallback-ui-ux-impact.md`
-- `references/fallback-ui-ux-wireframe.md`
-- `references/fallback-ui-ux-visual-direction.md`
-- `references/fallback-ui-ux-design-system.md`
-- `references/fallback-ui-ux-prototype.md`
-- `references/fallback-ui-ux-implementation.md`
-- `references/fallback-ui-ux-harden.md`
-- `references/fallback-ui-ux-copy.md`
-- `references/fallback-ui-ux-onboarding.md`
-- `references/fallback-ui-ux-responsive.md`
-- `references/fallback-ui-ux-accessibility.md`
-- `references/fallback-ui-ux-performance.md`
-- `references/fallback-ui-ux-motion.md`
-- `references/fallback-ui-ux-measure.md`
-- `references/fallback-ui-ux-qa.md`
-- `references/fallback-ui-ux-handoff.md`
-
-Do not load every fallback up front. Load only the stage currently being executed.
-
-## Preview / demo gate
-
-Read `references/artifacts-and-gates.md` before medium/high-impact design work.
-
-Choose the preview fidelity based on the uncertainty:
-
-- flow/IA uncertainty → flow diagram + wireframe;
-- layout/hierarchy uncertainty → wireframe or simple HTML/CSS;
-- visual-language uncertainty → static visual mockup / available design canvas;
-- interaction uncertainty → small interactive prototype;
-- shared-component behavior uncertainty → isolated component/demo page with representative consumers.
-
-Use realistic content and at least the important normal + empty/error/disabled/loading states relevant to the decision.
-
-The user must approve a direction before production implementation, unless the task qualifies for the small-change fast path or the user has already explicitly approved an equivalent concrete visual target.
-
-## Shared-component and regression gate
-
-Read `references/component-regression.md` before editing a shared primitive or token.
-
-For each proposed shared change, classify it:
-
-- **Systemic defect:** the current shared behavior is wrong for all/most consumers → fix the primitive and verify representative consumers.
-- **Local requirement:** only the target surface needs a different behavior → add/reuse a variant or composition; do not mutate every consumer.
-- **Unclear propagation:** stop and ask a material question before implementation.
-
-Map: target surface → direct components → shared primitives → tokens/themes → other consumers → behavior/data contracts → tests/stories/snapshots.
-
-## Implementation contract
-
-Before production edits on Route A or B, freeze a concise implementation contract containing:
-
-- approved user flow and IA changes;
-- approved preview/visual direction;
-- in-scope screens/components;
-- explicitly out-of-scope areas;
-- preserved behavior/data contracts;
-- shared-component changes and intended propagation;
-- design tokens/components/libraries to reuse;
-- required states and responsive behavior;
-- acceptance and regression checks.
-
-Do not reopen settled UX decisions during implementation unless code evidence reveals a concrete conflict. If so, surface the conflict rather than silently improvising.
-
-## Final QA contract
-
-Load `references/fallback-ui-ux-qa.md` or use available external QA specialists.
-
-At minimum verify where applicable:
-
-- primary task path and important alternate/failure paths;
-- visual hierarchy and design consistency;
-- keyboard/focus/accessibility basics;
-- responsive behavior at representative widths;
-- loading, empty, error, disabled, success, long-content states;
-- shared-component consumers affected by the change;
-- no unintended product/data/navigation behavior change;
-- frontend implementation/performance issues introduced by the task;
-- comparison against the approved preview/target.
-
-Report remaining known issues explicitly. Do not claim full accessibility compliance from visual inspection alone.
-
-## Completion
-
-The task is complete only when the requested scope has:
-
-1. a resolved UX/design direction;
-2. user approval at required checkpoints;
-3. implemented production changes if implementation was requested;
-4. bounded verification and regression checks;
-5. durable decisions documented when they should affect future work.
-
-For audit-only or design-only requests, completion stops at the appropriate approved artifact; do not implement unless requested.
+只报告实际检查过的状态、问题、处理与未验范围。静态截图不能证明交互、性能或无障碍合格。主观打磨适度，功能、安全、无障碍和布局问题按影响修复。只在需要复用时记录长期设计决定。

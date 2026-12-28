@@ -22,4 +22,4 @@ Prioritize meaningful causes such as:
 4. Re-measure or at least reproduce the affected path after the change.
 5. Avoid unrelated performance rewrites.
 
-For React/Next.js, prefer an available `react-best-practices` specialist before this fallback.
+For React/Next.js, measure the relevant render, network or bundle cost before changing the implementation.

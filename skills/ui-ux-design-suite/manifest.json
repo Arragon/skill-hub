@@ -1,8 +1,8 @@
 {
   "name": "ui-ux-design-suite",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "entrypoint": "SKILL.md",
-  "mode": "external-first-with-fallback",
+  "mode": "manual-with-internal-playbooks",
   "primary_workflows": [
     "zero-to-one",
     "existing-redesign",

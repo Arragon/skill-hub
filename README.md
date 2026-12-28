@@ -4,7 +4,7 @@
 
 **唯一入口：[ENTRY.md](ENTRY.md) · 唯一登记表：[catalog.json](catalog.json)**
 
-[查看全量技能表](#全量技能表) · [复制使用指令](#接入与使用) · [仓库管理规范](#仓库管理规范)
+[查看全量技能表](#全量技能表) · [查看本轮评估与取舍](docs/skill-review-2026-12.md) · [复制使用指令](#接入与使用) · [仓库管理规范](#仓库管理规范)
 
 ## 接入与使用
 
@@ -49,6 +49,18 @@ https://github.com/Arragon/skill-hub/blob/main/ENTRY.md
 
 仓库配置不等于修改了你所有客户端的固定指令，也不保证它们具有相同工具或权限。只读聊天端可以执行文本工作；本地服务、浏览器操作和外部系统写入需要对应能力。
 
+## 相近技能怎么选
+
+| 任务 | 选用依据 |
+| --- | --- |
+| 目标不清、结论有疑问、方案太重 | `guide-me` 澄清成功条件，`think-twice` 复核推断，`razor` 判断可以删减什么。 |
+| 事实存疑、需要测试、准备实施 | `verify` 查现有证据，`experiment` 取得新观测，`premortem` 推演失败与处置。 |
+| 产品与技术评审 | `product-review` 判断投入能否带来价值，`tech-review` 检查如何实现、验证与维护。 |
+| 规划与对账 | `arch-roadmap` 默认交付架构和路线图两份文件。`architecture-plan-synthesis` 基于存量仓库和计划形成一份增量方案。`project-plan-audit` 逐项核实进度。 |
+| 选型与挂牌 | `intel-rank` 做跨候选调研，`best-price` 依赖指定的价格服务进行挂牌核实。 |
+
+这些是手动选用建议。日常问题无需逐个调用，组合也不改变原有授权。
+
 ## 全量技能表
 
 <!-- skill-table:start -->
@@ -60,22 +72,22 @@ https://github.com/Arragon/skill-hub/blob/main/ENTRY.md
 
 | 调用名称 | 简单介绍 | 状态 |
 | --- | --- | --- |
-| [$arch-roadmap](skills/arch-roadmap/SKILL.md) | 技术架构与可执行路线图 | 本地技能 |
-| [$architecture-plan-synthesis](skills/architecture-plan-synthesis/SKILL.md) | 综合仓库与计划形成架构方案 | 本地技能 |
-| [$best-price](skills/best-price/SKILL.md) | 二手与新品价格调研 | 本地技能 |
-| [$drive-project-handoff](skills/drive-project-handoff/SKILL.md) | 以 Google Drive 保存与恢复项目上下文 | 本地技能 |
-| [$experiment](skills/experiment/SKILL.md) | 针对关键不确定性的实验 | 本地技能 |
-| [$guide-me](skills/guide-me/SKILL.md) | 引导澄清问题与真实需求 | 本地技能 |
-| [$intel-rank](skills/intel-rank/SKILL.md) | 最新情报、产品比较与排名 | 本地技能 |
-| [$premortem](skills/premortem/SKILL.md) | 实施前失败预演 | 本地技能 |
-| [$product-review](skills/product-review/SKILL.md) | 产品与商业方案审查 | 本地技能 |
-| [$project-plan-audit](skills/project-plan-audit/SKILL.md) | 项目计划与实现进度对账 | 本地技能 |
-| [$razor](skills/razor/SKILL.md) | 收敛假设与简化方案 | 本地技能 |
-| [$swarm-it](skills/swarm-it/SKILL.md) | 主模型定验收条件，外部 Agent 开发并实测，功能只审报告，UI/UX 亲验 | 本地技能 |
-| [$tech-review](skills/tech-review/SKILL.md) | 技术方案与架构审查 | 本地技能 |
-| [$think-twice](skills/think-twice/SKILL.md) | 独立的第二轮推理审查 | 本地技能 |
-| [$ui-ux-design-suite](skills/ui-ux-design-suite/SKILL.md) | 完整 UI/UX 设计与整改编排 | 本地技能 |
-| [$verify](skills/verify/SKILL.md) | 核实影响决策的事实 | 本地技能 |
+| [$arch-roadmap](skills/arch-roadmap/SKILL.md) | 从需求或整改结论出发，交付互相追溯的技术架构与开发路线图，默认两份 Markdown。 | 本地技能 |
+| [$architecture-plan-synthesis](skills/architecture-plan-synthesis/SKILL.md) | 以已有仓库和任务计划为基线，保留原 ID，综合为一份增量架构与执行计划。 | 本地技能 |
+| [$best-price](skills/best-price/SKILL.md) | 使用 Best Price 服务筛选二手挂牌，核对同款、成色、套装和新品到手价。 | 本地技能 |
+| [$drive-project-handoff](skills/drive-project-handoff/SKILL.md) | 恢复或增量保存 Google Drive 项目上下文，核对并发改动和既有 Linear 绑定。 | 本地技能 |
+| [$experiment](skills/experiment/SKILL.md) | 预先约定判据，用最小可撤销试验区分方案，说明结果和适用范围。 | 本地技能 |
+| [$guide-me](skills/guide-me/SKILL.md) | 从症状和候选方案中找出实际目标、硬约束及最低成功条件。 | 本地技能 |
+| [$intel-rank](skills/intel-rank/SKILL.md) | 按同一使用场景核实当前信息、独立实测与反例，分档推荐并说明淘汰和待核原因。 | 本地技能 |
+| [$premortem](skills/premortem/SKILL.md) | 从具体失败后果反推原因、预警信号、干预时机及恢复办法。 | 本地技能 |
+| [$product-review](skills/product-review/SKILL.md) | 判断产品需求和投入是否成立，检查现有替代、采用成本与行为证据。 | 本地技能 |
+| [$project-plan-audit](skills/project-plan-audit/SKILL.md) | 按验收条件逐项核对实现、验证、主线和发布状态，区分缺功能与缺证据。 | 本地技能 |
+| [$razor](skills/razor/SKILL.md) | 逐项判断保留、简化、验证、推迟或移除，核对调用者和迁移成本。 | 本地技能 |
+| [$swarm-it](skills/swarm-it/SKILL.md) | 监督已选本机外部 Agent 派单与恢复，功能审实测报告，UI/UX 制作样板并亲验。 | 本地技能 |
+| [$tech-review](skills/tech-review/SKILL.md) | 用实现、失败路径和验证证据评审技术选型、架构、性能与迁移。 | 本地技能 |
+| [$think-twice](skills/think-twice/SKILL.md) | 从另一种解释复核已有判断，找出会改变决定的条件。 | 本地技能 |
+| [$ui-ux-design-suite](skills/ui-ux-design-suite/SKILL.md) | 按任务设计、改版或审计界面，覆盖复杂选择、弹层、布局稳定性与操作验收。 | 本地技能 |
+| [$verify](skills/verify/SKILL.md) | 核实影响判断的关键事实、相反证据和适用条件。 | 本地技能 |
 
 ### 产品体验、前端与动效（30）
 
@@ -108,8 +120,8 @@ https://github.com/Arragon/skill-hub/blob/main/ENTRY.md
 | [$strategize](https://github.com/ghaida/intent/blob/3fc38dff381ce0e4dec8f52c97c3e37abd95e10e/skills/strategize/SKILL.md) | 澄清产品设计机会、用户目标、假设及项目范围。 | 外部引用 |
 | [$transpose](https://github.com/ghaida/intent/blob/3fc38dff381ce0e4dec8f52c97c3e37abd95e10e/skills/transpose/SKILL.md) | 针对新设备或使用场景重新设计产品体验与交互。 | 外部引用 |
 | [$ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/7246805992a42b7bba37d4cac83b01416f0c6c44/.claude/skills/ui-ux-pro-max/SKILL.md) | 为网页、移动端和桌面界面提供风格、配色、排版与交互建议。 | 外部引用 |
-| [$vercel-react-best-practices](https://github.com/vercel-labs/agent-skills/blob/063bee94c3f4df8453406c830b0a7df0f2860278/skills/react-best-practices/SKILL.md) | 按 Vercel 的实践优化 React 与 Next.js 的加载及渲染性能。 | 外部引用 |
-| [$web-design-guidelines](https://github.com/vercel-labs/agent-skills/blob/063bee94c3f4df8453406c830b0a7df0f2860278/skills/web-design-guidelines/SKILL.md) | 检查界面代码是否符合网页设计、交互与无障碍规范。 | 外部引用 |
+| [$vercel-react-best-practices](https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/SKILL.md) | 核对 React 与 Next.js 性能规则，按需查阅规则文件和 REFERENCE.md。 | 外部引用 |
+| [$web-design-guidelines](https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines/SKILL.md) | 按包内固定版本的 Web Interface Guidelines 检查代码，定位可访问性和交互问题。 | 外部引用 |
 | [$wireframe](https://github.com/ghaida/intent/blob/3fc38dff381ce0e4dec8f52c97c3e37abd95e10e/skills/wireframe/SKILL.md) | 制作线框，明确页面结构、内容层次和功能位置。 | 外部引用 |
 
 ### 开发流程 · Superpowers（15）
@@ -126,7 +138,7 @@ https://github.com/Arragon/skill-hub/blob/main/ENTRY.md
 | [$superpowers:subagent-driven-development](https://github.com/obra/superpowers/blob/bb92a77741419a4ab5f06e711a283343f1ada0c3/skills/subagent-driven-development/SKILL.md) | 用子 Agent 执行计划中的独立任务，并安排审查与整合。 | 外部引用 |
 | [$superpowers:systematic-debugging](https://github.com/obra/superpowers/blob/bb92a77741419a4ab5f06e711a283343f1ada0c3/skills/systematic-debugging/SKILL.md) | 按证据定位根因，再修复错误并验证结果。 | 外部引用 |
 | [$superpowers:test-driven-development](https://github.com/obra/superpowers/blob/bb92a77741419a4ab5f06e711a283343f1ada0c3/skills/test-driven-development/SKILL.md) | 先写失败测试，再实现功能或修复问题。 | 外部引用 |
-| [$superpowers:using-git-worktrees](https://github.com/obra/superpowers/blob/bb92a77741419a4ab5f06e711a283343f1ada0c3/skills/using-git-worktrees/SKILL.md) | 为开发任务建立隔离的 Git 工作区，保护现有修改。 | 外部引用 |
+| [$superpowers:using-git-worktrees](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/using-git-worktrees/SKILL.md) | 创建或复用隔离工作区，检查目标目录、起点提交和基线。 | 外部引用 |
 | [$superpowers:using-superpowers](https://github.com/obra/superpowers/blob/bb92a77741419a4ab5f06e711a283343f1ada0c3/skills/using-superpowers/SKILL.md) | 解释 Superpowers 的技能发现、加载顺序与工作流规则。 | 外部引用 |
 | [$superpowers:verification-before-completion](https://github.com/obra/superpowers/blob/bb92a77741419a4ab5f06e711a283343f1ada0c3/skills/verification-before-completion/SKILL.md) | 在宣称完成或提交前运行检查，以当前证据确认结果。 | 外部引用 |
 | [$superpowers:writing-plans](https://github.com/obra/superpowers/blob/bb92a77741419a4ab5f06e711a283343f1ada0c3/skills/writing-plans/SKILL.md) | 把明确需求或设计拆成可执行、可验证的实施步骤。 | 外部引用 |
@@ -152,7 +164,7 @@ https://github.com/Arragon/skill-hub/blob/main/ENTRY.md
 | [$vercel:eve](https://github.com/vercel/vercel-plugin/blob/b97d74d07702e9fe4bd7ac5ef308bc9f65abc826/skills/eve/SKILL.md) | 用 eve 构建可恢复、持久运行的 Agent 应用。 | 外部引用 |
 | [$vercel:flags-sdk](https://github.com/vercel/vercel-plugin/blob/b97d74d07702e9fe4bd7ac5ef308bc9f65abc826/skills/flags-sdk/SKILL.md) | 实现功能开关、A/B 测试、紧急关闭与逐步发布。 | 外部引用 |
 | [$vercel:is-agentic](https://github.com/vercel/vercel-plugin/blob/b97d74d07702e9fe4bd7ac5ef308bc9f65abc826/skills/is-agentic/SKILL.md) | 评估网站或 MCP 接口对 AI Agent 的可用性与适配程度。 | 外部引用 |
-| [$vercel:knowledge-update](https://github.com/vercel/vercel-plugin/blob/b97d74d07702e9fe4bd7ac5ef308bc9f65abc826/skills/knowledge-update/SKILL.md) | 核对 Vercel 平台变化，纠正过时知识并介绍新能力。 | 外部引用 |
+| [$vercel:knowledge-update](https://github.com/vercel/vercel-plugin/blob/9c81e16e4b939cef98382e4aaedda17178383dee/skills/knowledge-update/SKILL.md) | 查阅 2026-12-24 的 Vercel 平台变化快照。实时状态需另核实，不自动注入会话。 | 外部引用 |
 | [$vercel:marketplace](https://github.com/vercel/vercel-plugin/blob/b97d74d07702e9fe4bd7ac5ef308bc9f65abc826/skills/marketplace/SKILL.md) | 查找并管理 Vercel Marketplace 的第三方集成。 | 外部引用 |
 | [$vercel:microfrontends](https://github.com/vercel/vercel-plugin/blob/b97d74d07702e9fe4bd7ac5ef308bc9f65abc826/skills/microfrontends/SKILL.md) | 规划多个前端应用的边界、独立部署和跨应用路由。 | 外部引用 |
 | [$vercel:queues](https://github.com/vercel/vercel-plugin/blob/b97d74d07702e9fe4bd7ac5ef308bc9f65abc826/skills/queues/SKILL.md) | 实现持久消息队列、后台任务、重试和幂等处理。 | 外部引用 |

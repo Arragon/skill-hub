@@ -1,6 +1,6 @@
 # UI/UX Research
 
-Read `../../references/reference-research.md`.
+Read [reference selection](reference-research.md).
 
 ## Procedure
 

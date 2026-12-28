@@ -1,44 +1,31 @@
-# Capability Routing Matrix
+# 专项索引
 
-Use this file after capability discovery. Availability means the skill/tool is both installed/exposed **and usable in the current surface**.
+从当前阻碍交付的具体问题选择对应文件。已经有有效证据的部分不重复做。内置资料是同包文件，不是独立技能或强制串行步骤。
 
-| Stage | Preferred external capability when available | Fallback |
-|---|---|---|
-| Product context / incumbent design documentation | Impeccable `init` / `document` where appropriate | `ui-ux-context` |
-| Product/problem research | Product Design `research`; Intent `investigate` | `ui-ux-research` |
-| Strategy / root UX direction | Intent `strategize` | `ui-ux-strategy` |
-| Existing UX evaluation | Product Design `audit`; Intent `evaluate`; Impeccable `critique` for UI-oriented diagnosis | `ui-ux-audit` |
-| Journey / task flow | Intent `journey` | `ui-ux-journey` |
-| IA / navigation / taxonomy | Intent `organize` | `ui-ux-ia` |
-| Wireframe / screen structure | Intent `wireframe`; Product Design ideation only when visual exploration is actually needed | `ui-ux-wireframe` |
-| Visual direction for product UI | Impeccable by default; Product Design `ideate` when image-based variants help; `frontend-design` may be selected as sole visual authority | `ui-ux-visual-direction` |
-| Strong visual personality / landing surface | Taste `design-taste-frontend` / `high-end-visual-design` when suitable | `ui-ux-visual-direction` |
-| Existing product bounded visual upgrade | Impeccable `critique` + optionally Taste `redesign-existing-projects` as consultant | `ui-ux-visual-direction` |
-| New design-system direction | UI UX Pro Max; Figma design-system capabilities if already available | `ui-ux-design-system` |
-| Prototype / variants | Product Design prototype/ideation; Impeccable `live`; Emil `prototype`; Figma if available | `ui-ux-prototype` |
-| Implementation | Impeccable; `frontend-design`; Product Design image/url-to-code for a selected target where supported | `ui-ux-implementation` |
-| Edge cases / resilience | Intent `fortify`; Impeccable `harden` | `ui-ux-harden` |
-| UX copy / terminology | Intent `articulate`; Impeccable `clarify` | `ui-ux-copy` |
-| Onboarding / first run | Intent `journey` + `articulate` + `include`; Impeccable `onboard` | `ui-ux-onboarding` |
-| Accessibility design | Intent `include`; Impeccable `audit`; Vercel web-design-guidelines | `ui-ux-accessibility` + `ui-ux-qa` |
-| Responsive / platform adaptation | Impeccable `adapt`; Intent `transpose` | `ui-ux-responsive` |
-| Localization | Intent `localize` | `ui-ux-harden` |
-| UI performance | Impeccable `optimize`; React `react-best-practices` | `ui-ux-performance` |
-| UX measurement | Intent `measure`; product analytics specialist when actually connected | `ui-ux-measure` |
-| Motion | Emil `find-animation-opportunities` / `animate` / `review-animations`; Impeccable `animate` for ordinary refinement | `ui-ux-motion` |
-| Frontend QA | Impeccable `audit`/`polish`; Product Design `design-qa`; Vercel `web-design-guidelines`; React `react-best-practices` | `ui-ux-qa` |
-| Engineering handoff | Intent `specify` | `ui-ux-handoff` |
+| 需要处理的问题 | 内置手册 |
+| --- | --- |
+| 语义、辅助技术、对比度和键盘可达性 | [ui-ux-accessibility](fallback-ui-ux-accessibility.md) |
+| 已有操作路径的问题和影响排序 | [ui-ux-audit](fallback-ui-ux-audit.md) |
+| 影响范围、交付或方向的未决选择 | [ui-ux-clarify](fallback-ui-ux-clarify.md) |
+| 用户任务、现状和产品约束 | [ui-ux-context](fallback-ui-ux-context.md) |
+| 操作名称、说明、错误提示与恢复 | [ui-ux-copy](fallback-ui-ux-copy.md) |
+| 设计变量、组件复用和视觉语言 | [ui-ux-design-system](fallback-ui-ux-design-system.md) |
+| 设计规格、状态和工程验收交接 | [ui-ux-handoff](fallback-ui-ux-handoff.md) |
+| 加载、空态、权限、失败及文案膨胀 | [ui-ux-harden](fallback-ui-ux-harden.md) |
+| 分类、导航、检索和信息层次 | [ui-ux-ia](fallback-ui-ux-ia.md) |
+| 共享组件和其他调用方的影响 | [ui-ux-impact](fallback-ui-ux-impact.md) |
+| 实现范围、复用与契约 | [ui-ux-implementation](fallback-ui-ux-implementation.md) |
+| 用户路径、分支、取消与返回 | [ui-ux-journey](fallback-ui-ux-journey.md) |
+| 效果指标、观测和实验 | [ui-ux-measure](fallback-ui-ux-measure.md) |
+| 动效用途、时序、打断和减少动态效果 | [ui-ux-motion](fallback-ui-ux-motion.md) |
+| 首次使用、授权和初始引导 | [ui-ux-onboarding](fallback-ui-ux-onboarding.md) |
+| 渲染、输入响应和长列表开销 | [ui-ux-performance](fallback-ui-ux-performance.md) |
+| 样稿保真度和演示状态 | [ui-ux-prototype](fallback-ui-ux-prototype.md) |
+| 操作、布局稳定性和回归验收 | [ui-ux-qa](fallback-ui-ux-qa.md) |
+| 用户证据、参考产品和适用条件 | [ui-ux-research](fallback-ui-ux-research.md) |
+| 窄屏、缩放与触屏适配 | [ui-ux-responsive](fallback-ui-ux-responsive.md) |
+| 目标用户、核心价值与成功条件 | [ui-ux-strategy](fallback-ui-ux-strategy.md) |
+| 视觉方向、密度、排版和主次 | [ui-ux-visual-direction](fallback-ui-ux-visual-direction.md) |
+| 页面结构与控件位置 | [ui-ux-wireframe](fallback-ui-ux-wireframe.md) |
 
-## Selection rules
-
-1. Use the narrowest expert that exactly matches the stage.
-2. Do not use a specialist merely because it is available.
-3. Do not ask two generative visual specialists to independently redesign the same surface in the same stage.
-4. An audit specialist may critique a chosen direction after generation; it must not silently create a second competing design.
-5. External skill output is advisory when it conflicts with explicit user requirements, PRODUCT.md, DESIGN.md, existing behavior contracts, or the approved implementation contract.
-6. If an external skill is unavailable in the current mode (for example, it requires Work mode or another product), treat it as unavailable and use fallback.
-7. Missing specialists are not blockers: use fallback. Do not auto-install unless requested.
-
-## Optional reference/data tools
-
-Reference/data tools such as Mobbin, public web search, product analytics, or design repositories may improve evidence. They are inputs, not design authorities. Do not require paid access. Prefer accessible public references and the project's own design evidence when sufficient.
+常见组合中，新流程先处理用户路径和信息组织。现有流程先定位问题，再看共享影响。单个控件出现异常时从对应状态入手。需要外部样例时先明确要解决的具体设计问题，见[参考研究](reference-research.md)。

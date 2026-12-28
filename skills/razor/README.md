@@ -1,21 +1,3 @@
-# Razor v1.2
+# Razor v1.3
 
-A general-purpose Occam's Razor convergence-review skill.
-
-`$razor` is an explicit ChatGPT invocation convention, not the only trigger. The skill should also activate when the user's intent clearly calls for convergence, assumption checking, scope reduction, overengineering review, or a return to the original need.
-
-Package structure:
-
-- `SKILL.md` — universal core
-- `references/engineering.md` — optional engineering-specific review rules
-- `references/product.md` — optional product-specific review rules
-
-Design goals:
-
-- general-purpose rather than engineering-first;
-- efficient core prompt;
-- ask only necessary questions;
-- domain rules loaded only when relevant;
-- review and convergence only;
-- converge to a Minimum Sufficient Solution;
-- English-only content for consistency.
+Use the explicit `$razor` invocation through [the hub entry](../../ENTRY.md). The [core review](SKILL.md) separates confirmed needs from inferred ones and tests the cost of keeping or removing complexity. The [engineering](references/engineering.md) and [product](references/product.md) checks apply only to the relevant decisions. The review alone does not authorize changes.

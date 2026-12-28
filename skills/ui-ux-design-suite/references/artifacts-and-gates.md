@@ -1,47 +1,14 @@
-# Artifacts and Decision Gates
+# 样稿与决策
 
-The suite is process-driven, not document-driven. Create only artifacts that reduce uncertainty or preserve durable decisions.
+先核对任务只要评审、需要方向选择，还是已授权实现。仅在选择会改变目标、主路径、设计方向、兼容性或共享范围且无法据实决定时请用户判断。说明推荐项、理由和影响。已定事项和明确授权不重复确认。
 
-## Suggested artifacts
+| 分歧 | 最小可用证据 |
+| --- | --- |
+| 用户路径或信息组织 | 主流程、关键分支与低保真布局 |
+| 布局与视觉方向 | 使用代表性内容、长短文本和关键尺寸的样稿 |
+| 多选、弹层或异步反馈 | 能操作并复现选择、取消、失败和恢复的原型 |
+| 公共控件 | 在典型使用位置并排验证原行为和目标变体 |
 
-- **Product/design brief** — short statement of user, task, success, constraints, and non-goals.
-- **Audit report** — evidence-backed problems ranked by impact.
-- **Impact map** — shared components, tokens, consumers, behavior contracts, tests.
-- **UX spec** — approved journey, IA, screen/state requirements.
-- **Wireframe/prototype** — preview used for user review.
-- **DESIGN.md update** — only durable visual/system decisions.
-- **Implementation contract** — frozen scope and acceptance checks before production edits.
-- **QA report** — what was tested, what passed, remaining risks.
+重大方向未定先交付样稿。用户明确要求看过再实施时等待该版本的确认。方向、范围和实施授权都明确时可直接推进实现，先在代表性页面验证。沉默、旧方案的一句评价或同意结构不能授权扩大范围。
 
-## Gate 1 — Material questions
-
-Do not ask a generic discovery questionnaire. Ask only when an answer could materially change:
-
-- primary user/task;
-- flow or IA;
-- scope;
-- shared-component propagation;
-- platform/responsive expectations;
-- visual positioning;
-- compatibility constraints;
-- acceptance criteria.
-
-Each question should include the recommended default and why.
-
-## Gate 2 — UX structure approval
-
-Required for zero-to-one work when journey/IA/wireframe is newly defined or materially changed.
-
-## Gate 3 — Preview approval
-
-Required before medium/high-impact production UI changes unless the user already supplied and approved an equivalent concrete target.
-
-Do not treat vague praise such as “looks okay” from a different earlier concept as approval for a new variant. Approval must clearly refer to the direction being implemented.
-
-## Gate 4 — Shared propagation decision
-
-Required before changing a shared primitive/token when it is unclear whether all consumers should change.
-
-## Gate 5 — Ship/closeout
-
-Require bounded QA results and remaining known issues. Do not equate “code compiles” with UI/UX completion.
+实施前明确改动页面、既有契约、保留行为、共享影响、状态与验收方法。结果可直接体现在样稿、任务说明或现有文档中。只在有长期复用价值时更新设计规范。交付要区分样稿验证、生产实现和真实操作验收。

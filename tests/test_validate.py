@@ -94,5 +94,52 @@ class HubValidationTests(unittest.TestCase):
         self.write('README.md', '<!-- skill-table:start -->\nOld rows\n<!-- skill-table:end -->\n')
         self.assertIn('README skill table is stale', self.errors())
 
+    def test_nested_dependency_cannot_escape_or_disappear(self):
+        self.write('skills/sample/references/guide.md',
+                   'Read `../../references/outside.md` or `./missing.md`.\n')
+        self.write('skills/references/outside.md', 'outside this package')
+        errors = self.errors()
+        self.assertIn('../../references/outside.md', errors)
+        self.assertIn('./missing.md', errors)
+
+    def test_empty_or_duplicate_frontmatter_is_rejected(self):
+        for fields in ['name: sample\ndescription:  \nother: value',
+                       'name: sample\nname: impostor\ndescription: good',
+                       'name: sample\ndescription: ""']:
+            with self.subTest(fields=fields):
+                self.write(self.local['entry'], '---\n' + fields + '\n---\n# Body\n')
+                self.assertIn('frontmatter', self.errors())
+
+    def test_empty_body_is_rejected(self):
+        self.write(self.local['entry'], '---\nname: sample\ndescription: Valid\n---\n   \n')
+        self.assertIn('empty body', self.errors())
+
+    def test_unusable_external_paths(self):
+        for path in ['skills//SKILL.md', 'skills/%2e%2e/SKILL.md', 'skills/a?b/SKILL.md',
+                     'skills/a#b/SKILL.md', 'skills/./SKILL.md', 'skills/../SKILL.md']:
+            with self.subTest(path=path):
+                self.assertFalse(module.safe_path(path))
+
+    def test_external_verification_has_consistent_metadata(self):
+        ext = dict(id='vendor:sample', kind='external', status='active',
+                   description='Verify a package', requires=['text'], provenance='upstream',
+                   license='unknown', project='https://github.com/example/skills',
+                   ref='b'*40, entry='skills/sample/SKILL.md', upstream_name='different-package',
+                   name_matches_id=False, entry_sha256='a'*64, verified='2026-10-13',
+                   verification='entry-content-read')
+        self.entries.append(ext)
+        self.assertEqual(self.errors(), '')
+        self.entries[-1] = dict(ext, upstream_name='sample', name_matches_id=True)
+        self.assertEqual(self.errors(), '')
+        for key, value in [('verified', '2026-02-30'), ('name_matches_id', True),
+                           ('upstream_name', ' '), ('verification', ' ')]:
+            with self.subTest(key=key):
+                self.entries[-1] = dict(ext, **{key: value})
+                self.assertIn(key, self.errors())
+
+    def test_duplicate_json_keys_are_rejected(self):
+        self.write('catalog.json', '{"schema_version":1,"skills":[],"skills":[]}')
+        self.assertIn('duplicate', '\n'.join(module.validate(self.root)))
+
 if __name__ == '__main__':
     unittest.main()

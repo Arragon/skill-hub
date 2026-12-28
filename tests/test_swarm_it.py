@@ -122,6 +122,60 @@ class SwarmTests(unittest.TestCase):
                 swarm.check(self.plan, "ui")
         self.assertEqual(swarm.check(self.plan, "ui", original)["report"], self.report())
 
+    @unittest.skipIf(os.name == "nt", "uses a temporary POSIX executable")
+    def test_isolated_process_dispatch_and_recovery(self):
+        # A local fixture exercises actual argv, subprocess, log and file handling.
+        self.data["jobs"] = [self.jobs[0]]
+        self.write()
+        expected = self.report()
+        line = "SWARM_REPORT " + json.dumps(expected)
+        self.exe.write_text(
+            "#!/bin/sh\n"
+            "test \"$1\" = --model && test \"$2\" = sim && test \"$3\" = --print || exit 2\n"
+            f"case \"$4\" in *{expected['spec']}*) ;; *) exit 3 ;; esac\n"
+            f"printf '%s\\n' '{line}'\n", encoding="utf-8")
+        with patch.object(swarm, "INTERVAL", 0.02):
+            self.assertEqual(swarm.run(self.plan), {"ui": 0})
+        self.assertEqual(swarm.check(self.plan, "ui")["report"], expected)
+        with self.assertRaises(FileExistsError):
+            swarm.run(self.plan)
+
+    def test_trailing_output_is_not_a_final_report(self):
+        self.write()
+        self.out.mkdir()
+        task = dict(id="ui", spec=self.report()["spec"], status="exited", code=0)
+        swarm.save(self.out, [task])
+        log = self.out / "ui.log"
+        line = "SWARM_REPORT " + json.dumps(self.report()) + "\n"
+        log.write_text(line + "Final answer: blocked\n")
+        with self.assertRaisesRegex(ValueError, "final"):
+            swarm.check(self.plan, "ui")
+        log.write_text(line + "\n")
+        self.assertEqual(swarm.check(self.plan, "ui")["status"], "REPORT_READY")
+
+    def test_invalid_exit_state_cannot_authorize_report(self):
+        self.write()
+        self.out.mkdir()
+        original = self.root / "original.json"
+        original.write_text(json.dumps(self.report()))
+        for code in [False, 0.0, "0", None]:
+            with self.subTest(code=code):
+                task = dict(id="ui", spec=self.report()["spec"], status="exited", code=code)
+                swarm.save(self.out, [task])
+                with self.assertRaises(ValueError):
+                    swarm.check(self.plan, "ui", original)
+
+    def test_interruption_mid_launch_keeps_recovery_information(self):
+        self.write()
+        with patch.object(swarm.subprocess, "Popen", side_effect=[Mock(pid=17), KeyboardInterrupt]):
+            with self.assertRaises(KeyboardInterrupt):
+                swarm.run(self.plan)
+        first, other = json.loads((self.out / "state.json").read_text())["jobs"]
+        self.assertEqual((first["status"], first["pid"]), ("running", 17))
+        self.assertEqual(other["status"], "launching")
+        with self.assertRaises(FileExistsError):
+            swarm.run(self.plan)
+
     def test_documented_job_matches_dispatcher(self):
         guide = (SCRIPT.parents[1] / "references/dispatch.md").read_text(encoding="utf-8")
         fence = chr(96) * 3

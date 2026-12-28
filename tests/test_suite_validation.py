@@ -30,5 +30,31 @@ class SuiteValidationTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('missing fallback', result.stdout)
 
+    def test_reference_inside_a_playbook_is_checked_relative_to_that_file(self):
+        ref = self.root / 'references/fallback-ui-ux-qa.md'
+        with ref.open('a') as out:
+            out.write('\nRead `../../references/quality-bar.md`.\n')
+        result = self.run_validator()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('broken reference', result.stdout)
+
+    def test_index_cannot_omit_a_declared_playbook(self):
+        index = self.root / 'references/capability-routing.md'
+        index.write_text('# Empty routing table\n')
+        result = self.run_validator()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('index', result.stdout)
+
+    def test_manifest_cannot_silently_drop_or_duplicate_playbooks(self):
+        path = self.root / 'manifest.json'
+        data = json.loads(path.read_text())
+        names = data['internal_fallback_playbooks']
+        for invalid in [[], names[1:], names + names[:1], None]:
+            with self.subTest(invalid=invalid):
+                path.write_text(json.dumps(dict(data, internal_fallback_playbooks=invalid)))
+                result = self.run_validator()
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('fallback', result.stdout)
+
 if __name__ == '__main__':
     unittest.main()

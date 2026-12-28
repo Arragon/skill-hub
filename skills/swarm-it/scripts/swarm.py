@@ -164,20 +164,26 @@ def check(plan, name, supplied=None):
     # Do not call prepare(), inspect worktrees, run agents or follow report-provided paths.
     data = json.loads(plan.read_text(encoding="utf-8"), object_pairs_hook=distinct_keys)
     out = plan.resolve().parent / "run"
-    state = json.loads((out / "state.json").read_text(encoding="utf-8"))
+    state = json.loads((out / "state.json").read_text(encoding="utf-8"), object_pairs_hook=distinct_keys)
     job, = [j for j in data["jobs"] if j["id"] == name]
     task, = [t for t in state["jobs"] if t["id"] == name]
-    if task.get("spec") != fingerprint(job) or task.get("status") != "exited" or task.get("code") != 0:
+    if (task.get("spec") != fingerprint(job) or task.get("status") != "exited"
+            or type(task.get("code")) is not int or task["code"] != 0):
         raise ValueError("plan changed or task has not exited successfully")
     if supplied is not None:
         raw = supplied.read_text(encoding="utf-8")
     else:
-        # Extract only the final report line. Do not feed the transcript back to the supervisor.
+        # An earlier marker can be echoed output or a draft superseded by a failure.
+        prefix = "SWARM_REPORT "
+        last, count = "", 0
         with (out / (name + ".log")).open(encoding="utf-8", errors="replace") as stream:
-            reports = [line[len("SWARM_REPORT "):] for line in stream if line.startswith("SWARM_REPORT ")]
-        if len(reports) != 1:
-            raise ValueError("expected one SWARM_REPORT line, supply the original final JSON via --report")
-        raw = reports[0]
+            for line in stream:
+                if line.strip():
+                    last = line
+                    count += line.startswith(prefix)
+        if count != 1 or not last.startswith(prefix):
+            raise ValueError("expected one final SWARM_REPORT line, supply the original final JSON via --report")
+        raw = last[len(prefix):]
     return review(job, json.loads(raw, object_pairs_hook=distinct_keys))
 
 
@@ -258,10 +264,16 @@ def run(plan):
     out = plan.parent / "run"
     batch = prepare(json.loads(plan.read_text(encoding="utf-8"), object_pairs_hook=distinct_keys), out)
     out.mkdir(mode=0o700, exist_ok=False)  # Never replay a batch on reconnect.
-    running, states = {}, []
+    running = {}
+    states = [state for state, _ in batch]
+    for state in states:
+        state["status"] = "pending"
+    save(out, states)
     for state, argv in batch:
         name = state["id"]
-        states.append(state)
+        # An interrupt during Popen leaves an explicitly uncertain job, never a replay signal.
+        state["status"] = "launching"
+        save(out, states)
         try:
             with (out / (name + ".log")).open("xb") as log:
                 proc = subprocess.Popen(argv, cwd=state["cwd"], stdin=subprocess.DEVNULL,
@@ -270,7 +282,7 @@ def run(plan):
             state.update(status="running", pid=proc.pid, started=time.time())
         except OSError as exc:
             state.update(status="launch_failed", error=exc.strerror)
-    save(out, states)
+        save(out, states)
     while running:
         time.sleep(INTERVAL)
         for state in states:

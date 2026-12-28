@@ -9,5 +9,4 @@
 5. Revisit discovery only when another query has plausible information gain.
 
 Track where each constraint came from: `user_explicit`, `user_inferred_needs_confirmation`, or
-`agent_proposed`. A user-stated hard ceiling cannot be softened silently; over-budget candidates
-belong in Extra with the exact overshoot.
+`agent_proposed`. A user-stated hard ceiling cannot be softened silently; only show over-budget options in Extra if alternatives are allowed, with the exact overshoot. Otherwise exclude them.

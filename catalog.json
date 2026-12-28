@@ -15,11 +15,11 @@
       ],
       "license": "unknown",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "alibabacloud-workbench-cli",
       "entry_sha256": "5554809f5c7fbeb57500315fc7750960328585027bd9a78e10c01a1979f4c2a9",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "animate",
@@ -35,19 +35,21 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "animate",
       "entry_sha256": "b8ede161270458e6ae2e45e8a1985373515d4c63de5568ddb0f9012d7634356c",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "arch-roadmap",
       "kind": "local",
       "entry": "skills/arch-roadmap/SKILL.md",
-      "description": "技术架构与可执行路线图",
+      "description": "从需求或整改结论出发，交付互相追溯的技术架构与开发路线图，默认两份 Markdown。",
       "requires": [
-        "text"
+        "text",
+        "optional-repository-read",
+        "optional-file-output"
       ],
       "status": "active",
       "provenance": "user-maintained-installation",
@@ -57,7 +59,7 @@
       "id": "architecture-plan-synthesis",
       "kind": "local",
       "entry": "skills/architecture-plan-synthesis/SKILL.md",
-      "description": "综合仓库与计划形成架构方案",
+      "description": "以已有仓库和任务计划为基线，保留原 ID，综合为一份增量架构与执行计划。",
       "requires": [
         "repository-read",
         "project-plan-read",
@@ -81,21 +83,21 @@
       ],
       "license": "CC0-1.0",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "articulate",
       "entry_sha256": "20ed6f2f19e53b2afa65976174b9d4c8f99ded239d49166dacfd6f0cd462edf9",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "best-price",
       "kind": "local",
       "entry": "skills/best-price/SKILL.md",
-      "description": "二手与新品价格调研",
+      "description": "使用 Best Price 服务筛选二手挂牌，核对同款、成色、套装和新品到手价。",
       "requires": [
-        "shell",
         "best-price-local-service",
-        "authorized-marketplace-access"
+        "authorized-marketplace-access",
+        "optional-shell"
       ],
       "status": "active",
       "provenance": "user-maintained-installation",
@@ -115,11 +117,11 @@
       ],
       "license": "CC0-1.0",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "blueprint",
       "entry_sha256": "31d727c5b6d065236088b2e7e97f27807916b8d0affd480ab0598fd3a551e57b",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "design-taste-frontend",
@@ -135,19 +137,20 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "design-taste-frontend",
       "entry_sha256": "ee847084e58f5a81a46120912be9cd15f083570a6ca8f3d1a30372a720633043",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "drive-project-handoff",
       "kind": "local",
       "entry": "skills/drive-project-handoff/SKILL.md",
-      "description": "以 Google Drive 保存与恢复项目上下文",
+      "description": "恢复或增量保存 Google Drive 项目上下文，核对并发改动和既有 Linear 绑定。",
       "requires": [
-        "authorized-google-drive-read-write",
+        "authorized-google-drive-read",
+        "google-drive-write-for-save",
         "optional-linear"
       ],
       "status": "active",
@@ -168,11 +171,11 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "emil-design-eng",
       "entry_sha256": "ffbe68e6007fb42cb8149f089b400a1ca007d59ba23e8948e2be4476f3175939",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "evaluate",
@@ -188,19 +191,20 @@
       ],
       "license": "CC0-1.0",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "evaluate",
       "entry_sha256": "6a6c70fdaa17342489786ad397332c8267b19497a076bc392408203c7ed50107",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "experiment",
       "kind": "local",
       "entry": "skills/experiment/SKILL.md",
-      "description": "针对关键不确定性的实验",
+      "description": "预先约定判据，用最小可撤销试验区分方案，说明结果和适用范围。",
       "requires": [
-        "text"
+        "text",
+        "task-specific-test-environment-for-execution"
       ],
       "status": "active",
       "provenance": "user-maintained-installation",
@@ -220,11 +224,11 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "find-animation-opportunities",
       "entry_sha256": "d52a377819b84a71930f0c822cfe2849f40301605a2d5c7eccbfa3b257700df2",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "fortify",
@@ -240,11 +244,11 @@
       ],
       "license": "CC0-1.0",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "fortify",
       "entry_sha256": "60d7b11e0ac65af25fa1811f5df606ed569da93d43061c171683d795069e8e57",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "frontend-design",
@@ -260,11 +264,11 @@
       ],
       "license": "unknown",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "frontend-design",
       "entry_sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "google-drive:google-docs",
@@ -281,8 +285,8 @@
       "ref": "0722921d5542fc593105c27bd52630babd8b8c2a",
       "upstream_name": "google-docs",
       "entry_sha256": "8e5c26053d800e2980b74ab82c2ce95db94a17fbb443f8f6e30baeb442f1d464",
-      "verified": "2026-10-13",
-      "verification": "entry-content-read; execution not tested"
+      "verified": "2026-12-28",
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "google-drive:google-drive",
@@ -299,8 +303,8 @@
       "ref": "0722921d5542fc593105c27bd52630babd8b8c2a",
       "upstream_name": "google-drive",
       "entry_sha256": "dabae8a192c861b76cf7b5742bdf14f8ed35e67d8e6cacfd5f746ffbefd6da5c",
-      "verified": "2026-10-13",
-      "verification": "entry-content-read; execution not tested"
+      "verified": "2026-12-28",
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "google-drive:google-drive-comments",
@@ -317,8 +321,8 @@
       "ref": "0722921d5542fc593105c27bd52630babd8b8c2a",
       "upstream_name": "google-drive-comments",
       "entry_sha256": "a3077375a8f7558b9e052c98047747b8a4a1a90a9a90b552009c28fcdadfe94a",
-      "verified": "2026-10-13",
-      "verification": "entry-content-read; execution not tested"
+      "verified": "2026-12-28",
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "google-drive:google-sheets",
@@ -335,8 +339,8 @@
       "ref": "0722921d5542fc593105c27bd52630babd8b8c2a",
       "upstream_name": "google-sheets",
       "entry_sha256": "54d160c27532e4ff610e9c5a7870fb80dc496b2d1d3f302996c21c505419c862",
-      "verified": "2026-10-13",
-      "verification": "entry-content-read; execution not tested"
+      "verified": "2026-12-28",
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "google-drive:google-slides",
@@ -353,14 +357,14 @@
       "ref": "0722921d5542fc593105c27bd52630babd8b8c2a",
       "upstream_name": "google-slides",
       "entry_sha256": "fd14974d7c4ea9ff134bcc21cd32b2b1d61eeaa77c6dc757075b07eef6bedbdb",
-      "verified": "2026-10-13",
-      "verification": "entry-content-read; execution not tested"
+      "verified": "2026-12-28",
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "guide-me",
       "kind": "local",
       "entry": "skills/guide-me/SKILL.md",
-      "description": "引导澄清问题与真实需求",
+      "description": "从症状和候选方案中找出实际目标、硬约束及最低成功条件。",
       "requires": [
         "text"
       ],
@@ -382,11 +386,11 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "high-end-visual-design",
       "entry_sha256": "e1e32f5e2d420872c6c7332b53d5ff7721946766b78c4822b424c2d512c8fdbc",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "impeccable",
@@ -402,11 +406,11 @@
       ],
       "license": "Apache-2.0",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "impeccable",
       "entry_sha256": "58c0252bca04521de87007aeb495f7ec99dc4c7341bc890fe82b6d577573af91",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "improve-animations",
@@ -422,11 +426,11 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "improve-animations",
       "entry_sha256": "73962447464433476343e2c12cd08ab39cc99a9e5f3c118c5fb54ed897574ef6",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "include",
@@ -442,17 +446,17 @@
       ],
       "license": "CC0-1.0",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "include",
       "entry_sha256": "b40fbf05cc1d7befd1c0c9d710a750bfbe73b7a7ff0dcf4c6b479993143ab99f",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "intel-rank",
       "kind": "local",
       "entry": "skills/intel-rank/SKILL.md",
-      "description": "最新情报、产品比较与排名",
+      "description": "按同一使用场景核实当前信息、独立实测与反例，分档推荐并说明淘汰和待核原因。",
       "requires": [
         "web-search"
       ],
@@ -474,11 +478,11 @@
       ],
       "license": "CC0-1.0",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "intent",
       "entry_sha256": "09f0fab19467a5e7b42998a9f5eb8312e19bef5ab5ef31520b7ee52d4d1564bd",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "investigate",
@@ -494,11 +498,11 @@
       ],
       "license": "CC0-1.0",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "investigate",
       "entry_sha256": "bbea36dc17b69e9501c5aae891800481a2067abbd82ac74d23270a54d7d0d967",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "journey",
@@ -514,11 +518,11 @@
       ],
       "license": "CC0-1.0",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "journey",
       "entry_sha256": "f709575dcd9a72cdb3ba8e4616b644193af340c133a3bd757cac85a928569142",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "localize",
@@ -534,11 +538,11 @@
       ],
       "license": "CC0-1.0",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "localize",
       "entry_sha256": "56cef7e8a69549050cdfe9cc312d7aea856c0daf03d3811b162cdc1cebf82fa9",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "measure",
@@ -554,11 +558,11 @@
       ],
       "license": "CC0-1.0",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "measure",
       "entry_sha256": "3b054a4b017215f2858b1f3fff99a53e303be059a003710e846480c76b3763f2",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "notion:notion-database-designer",
@@ -571,7 +575,7 @@
       ],
       "license": "unverified",
       "provenance": "installed third-party plugin; public skill source/ref not verified",
-      "reason": "已找到公开项目，但该快照没有与当前安装技能同名的入口；不以相似技能替代。"
+      "reason": "截至 2026-12-28 在 openai/plugins 的 e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3 未找到同名入口。保留项目线索，不以相似技能替代。"
     },
     {
       "id": "notion:notion-meeting-intelligence",
@@ -588,8 +592,8 @@
       "ref": "0722921d5542fc593105c27bd52630babd8b8c2a",
       "upstream_name": "notion-meeting-intelligence",
       "entry_sha256": "1a8647c46cdfab399a1e0199924e0aecb83034e9a1b0957db211a045145b7771",
-      "verified": "2026-10-13",
-      "verification": "entry-content-read; execution not tested"
+      "verified": "2026-12-28",
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "notion:notion-research-documentation",
@@ -606,8 +610,8 @@
       "ref": "0722921d5542fc593105c27bd52630babd8b8c2a",
       "upstream_name": "notion-research-documentation",
       "entry_sha256": "8ca523535915c1b9016202fa24d120545c60caea5c5545d74bfdec195f0a039a",
-      "verified": "2026-10-13",
-      "verification": "entry-content-read; execution not tested"
+      "verified": "2026-12-28",
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "notion:notion-spec-to-implementation",
@@ -624,8 +628,8 @@
       "ref": "0722921d5542fc593105c27bd52630babd8b8c2a",
       "upstream_name": "notion-spec-to-implementation",
       "entry_sha256": "43b304aaff38fbd4fd5d81efcefb2fd92f5450649eba8b02a2371edb4599cf3f",
-      "verified": "2026-10-13",
-      "verification": "entry-content-read; execution not tested"
+      "verified": "2026-12-28",
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "notion:notion-weekly-project-digest",
@@ -638,7 +642,7 @@
       ],
       "license": "unverified",
       "provenance": "installed third-party plugin; public skill source/ref not verified",
-      "reason": "已找到公开项目，但该快照没有与当前安装技能同名的入口；不以相似技能替代。"
+      "reason": "截至 2026-12-28 在 openai/plugins 的 e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3 未找到同名入口。保留项目线索，不以相似技能替代。"
     },
     {
       "id": "organize",
@@ -654,11 +658,11 @@
       ],
       "license": "CC0-1.0",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "organize",
       "entry_sha256": "550eb64883dd4320a1cf04f904d74fe3837b8fa66a177bb91d9490cea6b052b4",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "pick-ui-library",
@@ -674,17 +678,17 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "pick-ui-library",
       "entry_sha256": "675fdce308683256ed617351a9b74d23457a5fbd0a562d9831b9c764b8c5e682",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "premortem",
       "kind": "local",
       "entry": "skills/premortem/SKILL.md",
-      "description": "实施前失败预演",
+      "description": "从具体失败后果反推原因、预警信号、干预时机及恢复办法。",
       "requires": [
         "text"
       ],
@@ -696,7 +700,7 @@
       "id": "product-review",
       "kind": "local",
       "entry": "skills/product-review/SKILL.md",
-      "description": "产品与商业方案审查",
+      "description": "判断产品需求和投入是否成立，检查现有替代、采用成本与行为证据。",
       "requires": [
         "text"
       ],
@@ -708,7 +712,7 @@
       "id": "project-plan-audit",
       "kind": "local",
       "entry": "skills/project-plan-audit/SKILL.md",
-      "description": "项目计划与实现进度对账",
+      "description": "按验收条件逐项核对实现、验证、主线和发布状态，区分缺功能与缺证据。",
       "requires": [
         "repository-read",
         "project-plan-read",
@@ -732,17 +736,17 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "prototype",
       "entry_sha256": "bba39c955eb1871c5a02733976ceec5d0324198e0812e667604756489c89f7b9",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "razor",
       "kind": "local",
       "entry": "skills/razor/SKILL.md",
-      "description": "收敛假设与简化方案",
+      "description": "逐项判断保留、简化、验证、推迟或移除，核对调用者和迁移成本。",
       "requires": [
         "text"
       ],
@@ -764,11 +768,11 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "redesign-existing-projects",
       "entry_sha256": "a75d547d04595fe97a5d377dddf145d029d51487a4f2a0a5a9d3b532ca3b84cd",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "review-animations",
@@ -784,11 +788,11 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "review-animations",
       "entry_sha256": "6ff590d29e436766135aa3d137be1fac2a867165c7257fc315b189361f1873af",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "specify",
@@ -804,11 +808,11 @@
       ],
       "license": "CC0-1.0",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "specify",
       "entry_sha256": "c96f94ef06d6fd0d36b33f301348f7db9f075d2dce90984214d5ee5ccaedabac",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "strategize",
@@ -824,11 +828,11 @@
       ],
       "license": "CC0-1.0",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "strategize",
       "entry_sha256": "88b2357f473accccfd549e36c2f59aacd1db6b8e478222e463b6edecd9031159",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "supabase:supabase",
@@ -844,11 +848,11 @@
       ],
       "license": "unknown",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "supabase",
       "entry_sha256": "697e0e949f97621c6fc1784169eb3ccbf673747d6bb8299a52962d3d84d93dc6",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "supabase:supabase-postgres-best-practices",
@@ -864,11 +868,11 @@
       ],
       "license": "unknown",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "supabase-postgres-best-practices",
       "entry_sha256": "ad65e776f45e761bafc609d3f506c77c1032225aa65e0c4c02f241b8071e5855",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "superpowers:brainstorming",
@@ -884,11 +888,11 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "brainstorming",
       "entry_sha256": "6ee10d1481b8a2580d5336ff66c5c08acc9d4b251b13bbc3bfd31be99c261d43",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "superpowers:diagnosing-superpowers",
@@ -904,11 +908,11 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "diagnosing-superpowers",
       "entry_sha256": "5a652f8132cc901eb5ca61f89157839f87a2f20aed037fc7a2b51051bc37cd19",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "superpowers:dispatching-parallel-agents",
@@ -924,11 +928,11 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "dispatching-parallel-agents",
       "entry_sha256": "1968923066f3b707eb01d1992cdf4c42284c3855f70253b9cd5000ff45fca13c",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "superpowers:executing-plans",
@@ -944,11 +948,11 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "executing-plans",
       "entry_sha256": "f38e8f2ddcf079f65493adc713c1fed78421dfaf5f4dbf6b3a6b2b1d95466e71",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "superpowers:finishing-a-development-branch",
@@ -964,11 +968,11 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "finishing-a-development-branch",
       "entry_sha256": "8db5a922b242dd4e1bf824cb91c13b3e8d8e8a86d6ceaf7f0774eb9cce909d65",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "superpowers:receiving-code-review",
@@ -984,11 +988,11 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "receiving-code-review",
       "entry_sha256": "091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "superpowers:requesting-code-review",
@@ -1004,11 +1008,11 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "requesting-code-review",
       "entry_sha256": "2180e14a448e9410bec88e6646a2d1f0ce7fdd58de27388c1e052e929679d2bc",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "superpowers:subagent-driven-development",
@@ -1024,11 +1028,11 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "subagent-driven-development",
       "entry_sha256": "8dde5589ee083fb4999106d116f01c8fdaf3116a8a9813fdedeb80329de49046",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "superpowers:systematic-debugging",
@@ -1044,11 +1048,11 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "systematic-debugging",
       "entry_sha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "superpowers:test-driven-development",
@@ -1064,31 +1068,31 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "test-driven-development",
       "entry_sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "superpowers:using-git-worktrees",
       "kind": "external",
       "project": "https://github.com/obra/superpowers",
-      "ref": "bb92a77741419a4ab5f06e711a283343f1ada0c3",
+      "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "entry": "skills/using-git-worktrees/SKILL.md",
       "status": "active",
-      "description": "为开发任务建立隔离的 Git 工作区，保护现有修改。",
+      "description": "创建或复用隔离工作区，检查目标目录、起点提交和基线。",
       "requires": [
         "read-upstream-package",
         "check-skill-specific-tools"
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "using-git-worktrees",
-      "entry_sha256": "8cfb86f121269e8f7f12361e6795c4f6738828340e28964c9229d365666c9edd",
+      "entry_sha256": "6bbbcfc3efe0babb016239d0a9faa487a5dc4714e4a20f45994c19950a3ecdd0",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "superpowers:using-superpowers",
@@ -1104,11 +1108,11 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "using-superpowers",
       "entry_sha256": "82c5c8866ad7f5dd4440ce66bd7806ba48a2f13771beae5cf112e53f08fe36ba",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "superpowers:verification-before-completion",
@@ -1124,11 +1128,11 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "verification-before-completion",
       "entry_sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "superpowers:writing-plans",
@@ -1144,11 +1148,11 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "writing-plans",
       "entry_sha256": "a6c67c1900064347c2a329990dd3c555657c51c3ec53b259a08aa01a2c26139a",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "superpowers:writing-skills",
@@ -1164,22 +1168,22 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "writing-skills",
       "entry_sha256": "bbdfe742f853562e643a3d40d64476359d47881e39cef80a189283fa26d11ab9",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "swarm-it",
       "kind": "local",
       "entry": "skills/swarm-it/SKILL.md",
-      "description": "主模型定验收条件，外部 Agent 开发并实测，功能只审报告，UI/UX 亲验",
+      "description": "监督已选本机外部 Agent 派单与恢复，功能审实测报告，UI/UX 制作样板并亲验。",
       "requires": [
         "local-device-access",
         "external-coding-agent",
         "user-selection",
-        "blocking-wait",
+        "blocking-wait-or-reliable-terminal-notification",
         "acceptance-tools",
         "ui-prototype-and-interaction-when-applicable",
         "optional-python3.9+"
@@ -1192,7 +1196,7 @@
       "id": "tech-review",
       "kind": "local",
       "entry": "skills/tech-review/SKILL.md",
-      "description": "技术方案与架构审查",
+      "description": "用实现、失败路径和验证证据评审技术选型、架构、性能与迁移。",
       "requires": [
         "text"
       ],
@@ -1204,7 +1208,7 @@
       "id": "think-twice",
       "kind": "local",
       "entry": "skills/think-twice/SKILL.md",
-      "description": "独立的第二轮推理审查",
+      "description": "从另一种解释复核已有判断，找出会改变决定的条件。",
       "requires": [
         "text"
       ],
@@ -1226,22 +1230,22 @@
       ],
       "license": "CC0-1.0",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "transpose",
       "entry_sha256": "6b68ad2391ca203fdd47ef8465b6dbfda8bbe8c32967b3750a18af72cb82aa93",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "ui-ux-design-suite",
       "kind": "local",
       "entry": "skills/ui-ux-design-suite/SKILL.md",
-      "description": "完整 UI/UX 设计与整改编排",
+      "description": "按任务设计、改版或审计界面，覆盖复杂选择、弹层、布局稳定性与操作验收。",
       "requires": [
         "text",
-        "optional-browser",
-        "optional-code-execution",
-        "optional-design-tools"
+        "runtime-for-interaction-checks",
+        "optional-design-tools",
+        "code-access-for-implementation"
       ],
       "status": "active",
       "provenance": "user-maintained-installation",
@@ -1261,31 +1265,31 @@
       ],
       "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "ui-ux-pro-max",
       "entry_sha256": "ea087c341bfb5b23195c7302027268ede86da802554c18a5c4896a6017b439f9",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel-react-best-practices",
       "kind": "external",
       "project": "https://github.com/vercel-labs/agent-skills",
-      "ref": "063bee94c3f4df8453406c830b0a7df0f2860278",
+      "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "entry": "skills/react-best-practices/SKILL.md",
       "status": "active",
-      "description": "按 Vercel 的实践优化 React 与 Next.js 的加载及渲染性能。",
+      "description": "核对 React 与 Next.js 性能规则，按需查阅规则文件和 REFERENCE.md。",
       "requires": [
         "read-upstream-package",
         "check-skill-specific-tools"
       ],
-      "license": "unknown",
+      "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "vercel-react-best-practices",
-      "entry_sha256": "71ed7794962fa6e803ee83030517b5b93a9f70fbfeb431ec4535c5480a8d8355",
+      "entry_sha256": "0d00155e1626c715a89a7d006f46b388df2bbe955cf46f67ca05dce49babeec5",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:access-protected-vercel-deployment",
@@ -1301,11 +1305,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "access-protected-vercel-deployment",
       "entry_sha256": "24d295fa893a22b318f19d87fc52865fc0e26fe43abea62ce787769d00a79fc6",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:ai-gateway",
@@ -1321,11 +1325,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "ai-gateway",
       "entry_sha256": "327948c0b2ba7688180d0c877a8342d9a40fd38b273da8461e96478bb7d69b7c",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:ai-sdk",
@@ -1341,11 +1345,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "ai-sdk",
       "entry_sha256": "51911666a97969a593f8d54f8c237dc1e76e03141144481adac8bae5c41312a7",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:auth",
@@ -1361,11 +1365,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "auth",
       "entry_sha256": "7a1ccb7beecef0959e224fef7de2bcf460e6f58c6685bd3359ec0e6103e063d4",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:bootstrap",
@@ -1381,11 +1385,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "bootstrap",
       "entry_sha256": "2306dbb1343c5acfdf7aedcc5f27751bd73570e2a615e71c873f15f339616d6b",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:build-agents",
@@ -1401,11 +1405,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "build-agents",
       "entry_sha256": "334a5f42b57d7536fae1971191dce34ad47487a17f21cab1cc6709d4119203fb",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:cdn-caching",
@@ -1421,11 +1425,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "cdn-caching",
       "entry_sha256": "10f91d3abe3378046cffeb214871a9bceab3c3a1128015244f99e76fae283a3e",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:chat-sdk",
@@ -1441,11 +1445,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "chat-sdk",
       "entry_sha256": "65b932858227ff89784636bbdf42e3573397175405397644c37310700ee169b1",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:create-a-backend",
@@ -1461,11 +1465,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "create-a-backend",
       "entry_sha256": "0ac49fd640ce4928588b1f9be65c17540dcec0b51f3a6d5b5fad3e6e1074ba86",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:custom-metrics",
@@ -1481,11 +1485,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "custom-metrics",
       "entry_sha256": "dda9871df28f58001367e6ee923912c3b41d3ed77a4ef665ce0552227760d4f1",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:deployments-cicd",
@@ -1501,11 +1505,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "deployments-cicd",
       "entry_sha256": "35a39f8944a878c43fab9bd36ff6f87fee39f8e14a9cdd1aa34addc5430ba9c8",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:domains",
@@ -1521,11 +1525,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "domains",
       "entry_sha256": "48d2b24366dae02b0e8bfe989b30127263f99105308687ab541518e96b613e49",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:env-vars",
@@ -1541,11 +1545,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "env-vars",
       "entry_sha256": "081d79b5b046276631c10b3db6ff07dbff4a59c057fc9bbc64aa364f82bb3045",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:eve",
@@ -1561,11 +1565,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "eve",
       "entry_sha256": "16951b8308c7025bdb77cd2b63407e4d2e06d5804e0147eccdb174121386d092",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:flags-sdk",
@@ -1581,11 +1585,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "flags-sdk",
       "entry_sha256": "5a35b2c2b8db043bc5671c7598a86e564a4f852071f19189c803a5da84c0f87d",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:is-agentic",
@@ -1601,31 +1605,31 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "is-agentic",
       "entry_sha256": "de940bb2d220866c0172f133bb58ed1c0687a858a5d024ef219781a6653b4ee4",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:knowledge-update",
       "kind": "external",
       "project": "https://github.com/vercel/vercel-plugin",
-      "ref": "b97d74d07702e9fe4bd7ac5ef308bc9f65abc826",
+      "ref": "9c81e16e4b939cef98382e4aaedda17178383dee",
       "entry": "skills/knowledge-update/SKILL.md",
       "status": "active",
-      "description": "核对 Vercel 平台变化，纠正过时知识并介绍新能力。",
+      "description": "查阅 2026-12-24 的 Vercel 平台变化快照。实时状态需另核实，不自动注入会话。",
       "requires": [
         "read-upstream-package",
         "check-skill-specific-tools"
       ],
-      "license": "NOASSERTION",
+      "license": "Apache-2.0",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "knowledge-update",
-      "entry_sha256": "9849b61e6bf847d9dc1f263ea6c7777f4c248ec53c93af43225e15c03f818aad",
+      "entry_sha256": "bcd7a0bd4cfbeb4e1ea018d6551ca5acadb51e6e28fc50436fd74c29eaa8f07c",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:marketplace",
@@ -1641,11 +1645,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "marketplace",
       "entry_sha256": "580f3cd836488f0c09ff092c498cbdfa04cd15f8404e465ae48845b53294300c",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:microfrontends",
@@ -1661,11 +1665,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "microfrontends",
       "entry_sha256": "9dbe1a3db8bfa3441b1412b019f518e3b6af341564a3e84a7b1d0073af8eba05",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:queues",
@@ -1681,11 +1685,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "queues",
       "entry_sha256": "38ad06c8c9785b944ce887a94bdb60511f4f6e8eda3b2fef01cadd5a1b16342b",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:react-best-practices",
@@ -1701,11 +1705,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "react-best-practices",
       "entry_sha256": "5c1b1512e76413a9706309569c4c88827ed86b00dff9338849bf64caae7d3921",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:routing-middleware",
@@ -1721,11 +1725,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "routing-middleware",
       "entry_sha256": "521821d60f7af332239ffcf896151e9eb625334c14202430ff60a91af3248165",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:runtime-cache",
@@ -1741,11 +1745,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "runtime-cache",
       "entry_sha256": "397f9f39c174ec5bfc2e8e418e0391d20e53bb4a0c4583c92a5c2c867a1847e4",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:vercel-agent",
@@ -1761,11 +1765,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "vercel-agent",
       "entry_sha256": "8e21f56eff1dea900988fddbd13971d21fb61dc692b9b76a102f02297a245144",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:vercel-cli",
@@ -1781,11 +1785,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "vercel-cli",
       "entry_sha256": "6399a7d4f2fc8b7202c46ae4a63380c32ff8a994bd952985ee3f9b0fbf25b756",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:vercel-connect",
@@ -1801,11 +1805,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "vercel-connect",
       "entry_sha256": "07ad7f7cfe4ebd68cebf66c120086de49900381ba0f42a3a822adb13d922c49c",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:vercel-firewall",
@@ -1821,11 +1825,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "vercel-firewall",
       "entry_sha256": "f229ed6142d568801c931f342c028e63611fcd409f88b9852edb4fbf9115f93f",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:vercel-functions",
@@ -1841,11 +1845,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "vercel-functions",
       "entry_sha256": "ac162ecba80415929a1c40f65beea13cb25f09baf3bfa87ce6d6e404962040c6",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:vercel-sandbox",
@@ -1861,11 +1865,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "vercel-sandbox",
       "entry_sha256": "51879ce6ea01ef3c27e7fcc8cab930b597320a86cdb194b46a8d424ba9f317f4",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:vercel-services",
@@ -1881,11 +1885,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "vercel-services",
       "entry_sha256": "eb82b6a1aef40230c6a24ba58d7a4377e34c274aa83f910ba326992c93b7c384",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:vercel-storage",
@@ -1901,11 +1905,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "vercel-storage",
       "entry_sha256": "9af1e5d5645cf080a108095076afede10692e040c8cecae8934b122737a76b23",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:verification",
@@ -1921,11 +1925,11 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "verification",
       "entry_sha256": "3b4eba4d6dd4c9f83cc59745603032eb179ae0e39c7a68f7acff71a9bb0b4e38",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "vercel:workflow",
@@ -1941,19 +1945,20 @@
       ],
       "license": "NOASSERTION",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "workflow",
       "entry_sha256": "23c2875814cbe17ea2f16f0f80b082a05943f59bb09bcc3631d392f6cbe33de3",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     },
     {
       "id": "verify",
       "kind": "local",
       "entry": "skills/verify/SKILL.md",
-      "description": "核实影响决策的事实",
+      "description": "核实影响判断的关键事实、相反证据和适用条件。",
       "requires": [
-        "text"
+        "text",
+        "claim-specific-evidence-access"
       ],
       "status": "active",
       "provenance": "user-maintained-installation",
@@ -1963,21 +1968,21 @@
       "id": "web-design-guidelines",
       "kind": "external",
       "project": "https://github.com/vercel-labs/agent-skills",
-      "ref": "063bee94c3f4df8453406c830b0a7df0f2860278",
+      "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "entry": "skills/web-design-guidelines/SKILL.md",
       "status": "active",
-      "description": "检查界面代码是否符合网页设计、交互与无障碍规范。",
+      "description": "按包内固定版本的 Web Interface Guidelines 检查代码，定位可访问性和交互问题。",
       "requires": [
         "read-upstream-package",
         "check-skill-specific-tools"
       ],
-      "license": "unknown",
+      "license": "MIT",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "web-design-guidelines",
-      "entry_sha256": "f4647ca866a3accf763777f83e7682954f0187cd6bea7eea0399796652414e8f",
+      "entry_sha256": "360b1240acfffa95e76373db9f837a1f28aba8f6d4c361e3d588be0eaefaa070",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry and references/command.md SHA-256 verified; name verified; execution not tested"
     },
     {
       "id": "wireframe",
@@ -1993,11 +1998,11 @@
       ],
       "license": "CC0-1.0",
       "provenance": "upstream-reference; not an exact installed-copy guarantee",
-      "verified": "2026-10-13",
+      "verified": "2026-12-28",
       "upstream_name": "wireframe",
       "entry_sha256": "948c8b40767b7a0619020fa335495f0684b544660ae8f7bfba9de8f2579d147f",
       "name_matches_id": true,
-      "verification": "entry-content-read; execution not tested"
+      "verification": "entry-content-read; name and SHA-256 verified; execution not tested"
     }
   ]
 }

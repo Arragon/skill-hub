@@ -4,7 +4,7 @@
 
 本库的起始清单来自用户授权整理的已安装技能：用户维护目录中的通用包，以及当前启用的插件技能。插件缓存中未启用的其他版本或隐藏内部技能不自动收入。
 
-本地维护区的 15 个包：`arch-roadmap`、`architecture-plan-synthesis`、`best-price`、`drive-project-handoff`、`experiment`、`guide-me`、`intel-rank`、`premortem`、`product-review`、`project-plan-audit`、`razor`、`tech-review`、`think-twice`、`ui-ux-design-suite`、`verify`。
+首次导入的 15 个包：`arch-roadmap`、`architecture-plan-synthesis`、`best-price`、`drive-project-handoff`、`experiment`、`guide-me`、`intel-rank`、`premortem`、`product-review`、`project-plan-audit`、`razor`、`tech-review`、`think-twice`、`ui-ux-design-suite`、`verify`。
 
 其中 12 个有用户提供的本地 ZIP 包来源；`architecture-plan-synthesis`、`project-plan-audit`、`drive-project-handoff` 有本地定制创建与安装记录。正文以实际安装版为导入基线，后续本地修订可能不同于最初 ZIP。`user-maintained-installation` 说明维护来源，不宣称法律意义上的全部原创。原始包中引用第三方方法、项目或资料不改变对应权利；不得把引用误当成可复制其实现的许可。
 
@@ -18,7 +18,9 @@
 
 登记的是核对时的上游快照，不保证还原本机插件定制版。第三方许可证字段可能来自仓库元数据，具体文件许可优先；未知许可不授权复制。升级时重新核验，不复用过期结论。
 
-OpenAI Plugins 的公开版本中已找到 Google Drive 的 5 个和 Notion 的 3 个同名入口，完整读取后登记固定版本。`notion:notion-database-designer` 与 `notion:notion-weekly-project-digest` 在核对快照中没有同名入口，因此保留为 `reference-only`，不使用旧版 knowledge-capture 等相似技能替代。当前登记共 15 个本地技能、89 个外部固定版本引用、2 个仅供参考条目。
+OpenAI Plugins 的公开版本中已找到 Google Drive 的 5 个和 Notion 的 3 个同名入口，完整读取后登记固定版本。`notion:notion-database-designer` 与 `notion:notion-weekly-project-digest` 在核对快照中没有同名入口，因此保留为 `reference-only`，不使用旧版 knowledge-capture 等相似技能替代。后续新增的 `swarm-it` 为仓库维护的本机派单技能。当前数量以 [README 自动生成表](../README.md#全量技能表)为准。
+
+`public/unify-design/v1.0.1/` 是独立发布的[公开示例](../public/unify-design/v1.0.1/README.md)，未登记为本库可调用技能。版本化分享内容不跟随当前 UI 套件改写。
 
 ## 不纳入本版的分发包
 
@@ -46,10 +48,10 @@ OpenAI Plugins 的公开版本中已找到 Google Drive 的 5 个和 Notion 的 
 
 ## 已采用的通用化修正
 
-- `intel-rank` 删除重复的元数据段，保留完整工作方法。
+- `intel-rank` 保留分档和同档比较，按用户指定范围控制输出。
 - 两个项目规划/审计技能把专有历史工具名改成可用历史检索工具。
 - UI/UX 套件说明服从本库的显式调用规则；内置 23 个 fallback 仍是普通参考文档，不成为 23 个独立技能。
-- Best Price 的相对服务脚本路径明确为 `./scripts/...`；Drive/Linear 的链接模板改为文字占位，避免表现为真实断链。
+- Best Price 的脚本由已确认的服务工作目录定位。Drive/Linear 的链接模板使用文字占位，避免表现为真实断链。
 
 技能正文原有的适用场景描述不意味着自动调用。ENTRY 统一决定何时加载；必要依赖按需读取，不自动安装缺失外部技能。
 
