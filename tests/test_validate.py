@@ -94,6 +94,12 @@ class HubValidationTests(unittest.TestCase):
         self.write('README.md', '<!-- skill-table:start -->\nOld rows\n<!-- skill-table:end -->\n')
         self.assertIn('README skill table is stale', self.errors())
 
+    def test_comments_and_example_links_are_not_live_dependencies(self):
+        self.write('skills/sample/references/guide.md',
+                   '<!-- [unused](old.md) -->\n`[example](missing.md)`\n'
+                   '~~~md\n[link](missing.md)\n`./example.md`\n~~~\n')
+        self.assertEqual(self.errors(), '')
+
     def test_nested_dependency_cannot_escape_or_disappear(self):
         self.write('skills/sample/references/guide.md',
                    'Read `../../references/outside.md` or `./missing.md`.\n')

@@ -146,7 +146,9 @@ def validate(root: Path) -> list[str]:
             continue
         text = p.read_text(encoding='utf-8')
         prose = re.sub(r'(?ms)^\s*(`{3,}|~{3,})[^\n]*\n.*?^\s*\1\s*$', '', text)
-        refs = re.findall(r'\[[^\]\n]*\]\(([^)\n]+)\)', prose)
+        prose = re.sub(r'(?s)<!--.*?(?:-->|\Z)', '', prose)
+        links = re.sub(r'`[^`\n]*`', '', prose)
+        refs = re.findall(r'\[[^\]\n]*\]\(([^)\n]+)\)', links)
         for ref in refs:
             ref = ref.strip().strip('<>')
             if urlparse(ref).scheme or ref.startswith('#'):

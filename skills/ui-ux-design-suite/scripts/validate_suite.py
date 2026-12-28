@@ -48,6 +48,18 @@ def check_skill(path: Path, expected_name: str) -> list[str]:
     return errors
 
 
+def visible_source(path: Path) -> str:
+    # Preserve literal inline paths but exclude example blocks and hidden routes.
+    text = path.read_text(encoding="utf-8")
+    text = re.sub(r"(?ms)^[ \t]*(`{3,}|~{3,})[^\n]*\n.*?^[ \t]*\1[ \t]*$", "", text)
+    return re.sub(r"(?s)<!--.*?(?:-->|\Z)", "", text)
+
+
+def linked_paths(text: str) -> list[str]:
+    prose = re.sub(r"`[^`\n]*`", "", text)
+    return re.findall(r"\[[^\]\n]*\]\(([^)\n]+\.(?:md|json))\)", prose)
+
+
 def main() -> int:
     errors: list[str] = []
     errors += check_skill(ROOT / "SKILL.md", ROOT.name)
@@ -97,7 +109,7 @@ def main() -> int:
     # This validator can also run on a standalone copy without the hub scripts.
     index = ROOT / "references/capability-routing.md"
     if index.is_file():
-        linked = re.findall(r"\]\((fallback-[a-z0-9-]+\.md)\)", index.read_text(encoding="utf-8"))
+        linked = [name for name in linked_paths(visible_source(index)) if name.startswith("fallback-")]
         if sorted(linked) != sorted(expected):
             errors.append("fallback index and manifest differ")
     for doc in [ROOT / "SKILL.md", *(ROOT / "references").glob("*.md"),
@@ -105,9 +117,9 @@ def main() -> int:
         if not doc.is_file() or not doc.resolve().is_relative_to(ROOT):
             errors.append(f"missing or nonportable document: {doc}")
             continue
-        text = doc.read_text(encoding="utf-8")
+        text = visible_source(doc)
         refs = re.findall(r"`((?:\.\.?|references|subskills)/[^`\n]+\.(?:md|json))`", text)
-        refs.extend(re.findall(r"\]\(([^)\n]+\.(?:md|json))\)", text))
+        refs.extend(linked_paths(text))
         for ref in refs:
             if "://" in ref:
                 continue

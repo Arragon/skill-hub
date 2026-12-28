@@ -30,11 +30,11 @@
 | [arch-roadmap](../skills/arch-roadmap/SKILL.md) | 保留独立入口 | 压缩反复强调的交付格式，保留默认两份文件和双向映射。 | 仅获准修改一份时，指出另一份应同步之处，不擅改。 |
 | [architecture-plan-synthesis](../skills/architecture-plan-synthesis/SKILL.md) | 保留独立入口 | 以存量项目差距和依赖为主，默认单文档，复用已有审计证据。 | 任务依赖有环时指出具体边，解除前不输出虚假顺序。 |
 | [project-plan-audit](../skills/project-plan-audit/SKILL.md) | 修订 | 解除对 Linear 的默认假设，区分交付、验证、发布与实际审计范围。 | 分页不全或父子票重叠时不报全项目完成率。 |
-| [drive-project-handoff](../skills/drive-project-handoff/SKILL.md) | 按场景保留 | 去掉固定时长检查和无关追问，保留冲突、幂等与权限边界。 | 远端写入超时先读回，恢复在途任务先核实原 ID。 |
+| [drive-project-handoff](../skills/drive-project-handoff/SKILL.md) | 按场景保留 | 去掉固定时长检查和无关追问，保留冲突、幂等与权限边界。 | 只读恢复也核对已绑定的任务和新阻塞，写入超时先读回。 |
 | [swarm-it](../skills/swarm-it/SKILL.md) | 修复 | 保留名单确认、原单、功能报告和 UI 亲验。按任务写启动状态，拦截过时的成功行，允许已验证的终态通知。 | 第二个进程启动中断时首个 PID 可恢复，后续失败不能靠早先报告通过。 |
 | [ui-ux-design-suite](../skills/ui-ux-design-suite/SKILL.md) | 重写 | 移除环境自动选技、重复审批和旧安装指令，修复二级路径，按需读取 23 份资料。 | 多选经筛选仍能核对，异步更新不能移动目标，已确定的样板无需重复确认。 |
 
-16 个入口文件的 UTF-8 总大小从 138,660 字节降至 44,470 字节（减少 67.9%）。只统计 `skills/*/SKILL.md`，不包含参考文件、登记表和运行时上下文。不同语言和模型的 token 数不同，不能把字节差换算成实际费用或任务成功率。设计时参考 [Agent Skills 编写建议](https://agentskills.io/skill-creation/best-practices)和[行为评估方法](https://agentskills.io/skill-creation/evaluating-skills)。
+16 个入口文件的 UTF-8 总大小从 138,660 字节降至 44,592 字节（减少 67.8%）。只统计 `skills/*/SKILL.md`，不包含参考文件、登记表和运行时上下文。不同语言和模型的 token 数不同，不能把字节差换算成实际费用或任务成功率。设计时参考 [Agent Skills 编写建议](https://agentskills.io/skill-creation/best-practices)和[行为评估方法](https://agentskills.io/skill-creation/evaluating-skills)。
 
 ## 外部引用
 
