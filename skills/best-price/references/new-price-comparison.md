@@ -8,5 +8,5 @@ Compare used and new only after checking model, capacity/color when price-releva
 accessories, warranty, shipping, membership, coupon, subsidy, and group-buy conditions. If they are
 not equivalent, describe the difference instead of calculating a definitive saving ratio.
 
-When equivalent: `saving_fen = new_fen - used_fen` and `saving_ratio = saving_fen / new_fen`.
+Only when equivalent, both totals are known in the same currency and units, and the new total is positive, calculate savings on delivered prices. For CNY in fen use `saving_fen = new_fen - used_fen` and `saving_ratio = saving_fen / new_fen`.
 Show the user's preference threshold as their policy, not a universal rule.

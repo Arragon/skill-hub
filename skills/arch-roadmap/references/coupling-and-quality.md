@@ -54,6 +54,8 @@ The final result must be detailed enough that a developer can identify the next 
 
 ## Delivery gates
 
+These checks describe the default paired deliverable. Follow an explicit user format or partial revision instead. Keep traceability within the requested scope and flag unedited dependencies.
+
 Before completing the task, verify all of the following:
 
 - There are exactly two primary deliverables: one technical architecture Markdown document and one development roadmap Markdown document.

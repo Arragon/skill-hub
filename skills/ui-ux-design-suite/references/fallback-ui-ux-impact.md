@@ -1,6 +1,6 @@
 # UI Change Impact Map
 
-Read `../../references/component-regression.md`.
+Read [shared component checks](component-regression.md).
 
 ## Procedure
 

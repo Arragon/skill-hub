@@ -41,11 +41,23 @@ def check_skill(path: Path, expected_name: str) -> list[str]:
     desc = fm.get("description", "")
     if not desc:
         errors.append(f"{path}: missing description")
-    if len(desc) > 1400:
+    if len(desc) > 1024:
         errors.append(f"{path}: description too long ({len(desc)} chars)")
     if path.read_text(encoding="utf-8").count("\n") > 500:
         errors.append(f"{path}: SKILL.md exceeds 500 lines")
     return errors
+
+
+def visible_source(path: Path) -> str:
+    # Preserve literal inline paths but exclude example blocks and hidden routes.
+    text = path.read_text(encoding="utf-8")
+    text = re.sub(r"(?ms)^[ \t]*(`{3,}|~{3,})[^\n]*\n.*?^[ \t]*\1[ \t]*$", "", text)
+    return re.sub(r"(?s)<!--.*?(?:-->|\Z)", "", text)
+
+
+def linked_paths(text: str) -> list[str]:
+    prose = re.sub(r"`[^`\n]*`", "", text)
+    return re.findall(r"\[[^\]\n]*\]\(([^)\n]+\.(?:md|json))\)", prose)
 
 
 def main() -> int:
@@ -55,41 +67,70 @@ def main() -> int:
     manifest_path = ROOT / "manifest.json"
     try:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if not isinstance(manifest, dict):
+            raise ValueError("expected an object")
     except Exception as exc:
         errors.append(f"manifest.json: {exc}")
         manifest = {"subskills": []}
 
-    for name in manifest.get("subskills", []):
+    subskills = manifest.get("subskills", [])
+    if not isinstance(subskills, list):
+        errors.append("invalid subskills list")
+        subskills = []
+    for name in subskills:
+        if not isinstance(name, str) or not re.fullmatch(r"[a-z0-9-]+", name):
+            errors.append(f"invalid subskill name: {name!r}")
+            continue
         path = ROOT / "subskills" / name / "SKILL.md"
         if not path.exists():
             errors.append(f"missing subskill: {path}")
             continue
         errors += check_skill(path, name)
 
-    for name in manifest.get("internal_fallback_playbooks", []):
+    names = manifest.get("internal_fallback_playbooks")
+    if not isinstance(names, list) or not names:
+        errors.append("missing or invalid fallback list")
+        names = []
+    expected = set()
+    for name in names:
         if not isinstance(name, str) or not re.fullmatch(r"[a-z0-9-]+", name):
             errors.append(f"invalid fallback name: {name!r}")
             continue
-        path = ROOT / "references" / f"fallback-{name}.md"
-        if not path.is_file():
-            errors.append(f"missing fallback: {path}")
+        filename = f"fallback-{name}.md"
+        if filename in expected:
+            errors.append(f"duplicate fallback: {name}")
+        expected.add(filename)
+        if not (ROOT / "references" / filename).is_file():
+            errors.append(f"missing fallback: {filename}")
+    actual = {p.name for p in (ROOT / "references").glob("fallback-*.md")}
+    for filename in sorted(actual - expected):
+        errors.append(f"undeclared fallback: {filename}")
 
-    # Check literal local file references written in backticks.
-    skill_files = [ROOT / "SKILL.md"] + list((ROOT / "subskills").glob("*/SKILL.md"))
-    ref_pattern = re.compile(r"`((?:(?:\.\./)+)?(?:subskills|references)/[^`]+\.(?:md|json))`")
-    for skill in skill_files:
-        text = skill.read_text(encoding="utf-8")
-        for ref in ref_pattern.findall(text):
-            if "*" in ref:
-                if not any(ROOT.glob(ref)):
-                    errors.append(f"{skill}: unmatched reference pattern {ref}")
+    # This validator can also run on a standalone copy without the hub scripts.
+    index = ROOT / "references/capability-routing.md"
+    if index.is_file():
+        linked = [name for name in linked_paths(visible_source(index)) if name.startswith("fallback-")]
+        if sorted(linked) != sorted(expected):
+            errors.append("fallback index and manifest differ")
+    for doc in [ROOT / "SKILL.md", *(ROOT / "references").glob("*.md"),
+                *(ROOT / "subskills").glob("*/SKILL.md")]:
+        if not doc.is_file() or not doc.resolve().is_relative_to(ROOT):
+            errors.append(f"missing or nonportable document: {doc}")
+            continue
+        text = visible_source(doc)
+        refs = re.findall(r"`((?:\.\.?|references|subskills)/[^`\n]+\.(?:md|json))`", text)
+        refs.extend(linked_paths(text))
+        for ref in refs:
+            if "://" in ref:
                 continue
-            if ref.startswith("../"):
-                candidate = (skill.parent / ref).resolve()
-            else:
-                candidate = (ROOT / ref).resolve()
-            if not candidate.exists():
-                errors.append(f"{skill}: broken reference {ref}")
+            target = (doc.parent / ref).resolve()
+            if not target.is_relative_to(ROOT):
+                errors.append(f"{doc}: broken reference outside package: {ref}")
+            elif "*" in ref:
+                if not any(p.is_file() and p.resolve().is_relative_to(ROOT) for p in doc.parent.glob(ref)):
+                    errors.append(f"{doc}: unmatched reference pattern {ref}")
+            elif not target.is_file():
+                errors.append(f"{doc}: broken reference {ref}")
 
     required_refs = [
         "references/UI-Design-manual.md",

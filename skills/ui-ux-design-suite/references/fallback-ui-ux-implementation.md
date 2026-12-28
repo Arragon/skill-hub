@@ -1,7 +1,7 @@
 # Production Implementation
 
 ## Preconditions
-For medium/high-impact work require an approved preview/target and an implementation contract.
+Confirm the requested direction, authorization, affected flows and acceptance criteria. For unresolved major choices, use [preview decisions](artifacts-and-gates.md) first.
 
 ## Procedure
 

@@ -1,6 +1,6 @@
 # Preview / Prototype
 
-Read `../../references/artifacts-and-gates.md`.
+Read [preview decisions](artifacts-and-gates.md).
 
 ## Select fidelity by uncertainty
 
@@ -16,7 +16,7 @@ Read `../../references/artifacts-and-gates.md`.
 2. Use realistic content, not lorem ipsum when content shape matters.
 3. Include the states required to judge the design decision.
 4. Make alternatives genuinely different only when a decision tradeoff exists.
-5. Explain what the user is being asked to approve.
+5. Identify the unresolved choice, if any, and what the preview demonstrates.
 
 ## Approval gate
-Do not promote the preview to production implementation until the user approves one concrete direction, except on the documented small-change path.
+Respect explicit review checkpoints. When the direction and implementation scope are already settled and authorized, proceed without a second approval.

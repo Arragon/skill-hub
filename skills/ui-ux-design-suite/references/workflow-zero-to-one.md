@@ -26,7 +26,7 @@ Output: problem framing + reference rationale.
 3. Edge-state inventory: no data, partial data, slow/failure, permission, long text, retry, destructive actions, interruptions.
 4. Wireframe: low-fidelity screen structures showing hierarchy, controls, states, and continuity.
 
-**Checkpoint 1:** show the structure to the user. Ask only directional questions and obtain approval before visual polish.
+Review unresolved structural choices with the user only when they change the design or the user requested a checkpoint.
 
 ## Phase 4 — Visual system
 
@@ -38,7 +38,7 @@ Output: problem framing + reference rationale.
 
 ## Phase 5 — Preview
 
-Choose the minimum preview fidelity that resolves remaining uncertainty:
+If uncertainty remains, choose the minimum preview fidelity that resolves it:
 
 - wireframe for structure;
 - simple HTML/CSS for layout/density/visual rhythm;
@@ -47,7 +47,7 @@ Choose the minimum preview fidelity that resolves remaining uncertainty:
 
 Use realistic content and relevant states.
 
-**Checkpoint 2:** user approves one direction. Do not implement production UI before this checkpoint unless an already-approved concrete target exists.
+Use [preview decisions](artifacts-and-gates.md). Respect explicit review checkpoints. A settled direction and authorized implementation do not need a second approval.
 
 ## Phase 6 — Implementation contract
 

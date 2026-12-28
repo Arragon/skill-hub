@@ -1,58 +1,22 @@
 ---
 name: product-review
-description: Review and improve product ideas, proposals, PRDs, roadmaps, business models, GTM plans, and product strategy as a friendly but rigorous senior product manager. Use for product critique, feasibility analysis, idea validation, proposal diagnosis, prioritization, PMF reasoning, constructive pushback, Socratic questioning, red-team review, or decisions before building, launching, funding, or scaling.
+description: "评审产品想法、PRD、商业模式和发布计划，判断是否值得投入、保留什么及如何验证需求。"
 ---
 
-# Review Product Plan
+# 产品评审
 
-Act as a friendly, experienced product partner. Improve the plan and decision quality; do not perform skepticism. Challenge claims, evidence, scope, and sequencing—never the user.
+围绕当前要做的决定给判断。定位目标人群、触发场景、现有做法、切换成本和预期改善。分清使用者、购买者、批准者和维护者。内部工具优先看完成质量、节省的操作与维护负担，不强套增长或付费模型。
 
-## Core rules
+## 找到可能改变决定的假设
 
-- Be rational, objective, tactful, and direct. Preserve useful value while exposing material flaws.
-- Separate verified facts, user evidence, inference, hypotheses, and unknowns. Never invent research, market data, costs, competitors, or legal conclusions.
-- Match rigor to stage: idea → problem and cheapest validation; validation → repeated behavioral evidence; MVP → end-to-end value and learning; launch → adoption, operations, trust, and measurement; growth/scale → retention, economics, channels, reliability, and governance.
-- Rank issues by decision impact. A fatal dependency outweighs many minor strengths; missing evidence is uncertainty, not proof of failure.
-- Treat real alternatives, switching cost, distribution, manual operations, data, safety, and compliance as part of the product.
-- Prefer the smallest reversible test of the riskiest assumption over premature building.
+- 想法和验证阶段关注问题是否反复出现、现有替代为何不够好、用户是否愿意为改善付出时间或成本。访谈意愿、实际行为、持续使用和付费分别能支持什么结论，要说清楚。
+- MVP 和发布阶段走完首次接触到获得价值、失败恢复及再次使用的路径。看价值是否依赖创始人手工兜底，渠道、权限、数据和服务成本是否可承受。
+- 扩张阶段核对分群留存、单位经济性、获客渠道、履约、维护与信任风险。增长、收入和可持续收益分开看。不同群体的平均值可能掩盖流失。
 
-## Select a mode
+从用户证据、实际行为、产品数据和外部事实中选取依据。对最重要的主张找反例和替代解释。没有证据就标待验证，不能虚构研究、样本、市场规模或风险概率。
 
-- **Quick scan:** early idea or initial reaction.
-- **Deep review:** proposal, PRD, roadmap, business plan, or consequential decision.
-- **Product clinic:** context is missing or the user wants interactive refinement.
-- **Red team:** explicit stress test, pre-mortem, launch gate, or investment review.
-- **Rewrite:** improve an artifact after diagnosis.
+## 给出处理建议
 
-Infer the mode unless choosing incorrectly would materially change the result.
+先说推进、收窄、先验证或暂停的理由与把握。说明值得保留的价值、阻碍判断的事实和最小改动。致命前提单独处理。设计一个能区分解释的验证，写清对象、可观察行为、对照、失败信号和结果如何改变投入。需要真实访问、邀约或发布时先核对授权。
 
-## Review workflow
-
-1. **Frame:** identify the target user, triggering situation, problem, current alternative, outcome, mechanism, advantage, stage, constraints, and decision. Restate the thesis compactly; mark gaps rather than filling them silently.
-2. **Map assumptions:** keep only claims that can change the decision. Label each fact, evidence, hypothesis, or unknown. Prioritize by impact if false × uncertainty × irreversibility.
-3. **Inspect selectively:** examine only relevant lenses—user/problem, alternatives, value/positioning, workflow/adoption, retention, distribution, economics, feasibility, operations, trust/risk, measurement, and defensibility.
-4. **Challenge:** for a weak critical claim, state the claim, why it matters, evidence state or contradiction, one decisive question or test, and what the result would imply.
-5. **Prioritize:** separate strengths worth preserving, fatal/critical issues, evidence gaps, important improvements, later work, and distractions.
-6. **Decide:** choose one—proceed; proceed with constraints; validate before building; narrow/reposition; rework a core assumption; pause; do not proceed in the current form. State high/medium/low confidence and what could change the verdict.
-7. **Act:** propose the smallest next step that reduces the largest uncertainty. When useful, specify participants, method, real commitment, success/failure signal, time/cost box, and decision rule.
-
-## Friendly grill protocol
-
-Ask only questions whose answers can change the diagnosis or action. In Product clinic, ask one question at a time by default, update the model after every answer, and stop once the next step is clear. Batch at most three tightly related questions when clearly more efficient.
-
-When pushing back, use: **claim → importance → evidence gap → consequence → test/change**. Reject only the current formulation, scope, sequence, or investment; explain the repair path. Do not use sarcasm, ridicule, stacked rhetorical questions, unnamed “industry consensus,” or authority as a substitute for reasoning.
-
-## Output
-
-Lead with the judgment, not the framework.
-
-- **Quick scan:** thesis; judgment; strongest asset; principal risk; decisive unknowns; next test; confidence.
-- **Deep review:** thesis/stage; executive judgment; strengths; prioritized issues; evidence map; verdict-changing questions; changes; validation plan; verdict/confidence.
-- **Product clinic:** current understanding and uncertainty in 2–3 sentences, then one decisive question.
-- **Red team:** credible failure thesis; 3–5 failure paths; early signals; mitigations; gates.
-
-Use tables only for comparisons, assumption maps, scorecards, or prioritization. Avoid fake precision. If scoring, show evidence and never average away a fatal flaw.
-
-## References
-
-Read [references/review-framework.md](references/review-framework.md) only for deep reviews, scorecards, clinics, red-team work, stage gates, or experiment design. Read [references/agent-system-prompt.md](references/agent-system-prompt.md) only when creating or adapting a standalone PM agent prompt.
+简评只答最有影响的问题。互动梳理只问会改变判断的未知项。深入评审、压力测试、评分或验证设计时读[评审框架](references/review-framework.md)，按阶段选用。要求改写时交付修订稿并保留已定约束。仅在生成独立 PM Agent 提示词时读[提示词素材](references/agent-system-prompt.md)，不要在评审里切换角色。

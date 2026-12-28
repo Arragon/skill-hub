@@ -29,7 +29,7 @@ Prefer a thin end-to-end vertical slice over completing all layers horizontally.
 
 ## Work packages
 
-Assign work package IDs as `RM-<phase>-###`. Each work package must name its priority, architecture references, outcome, implementation scope, dependency, artifact or code change, verification method, estimated effort range, and responsible role when team information is available.
+Assign work package IDs as `RM-<phase>-###`. Each work package must name its priority, architecture references, outcome, implementation scope, dependency, artifact or code change, verification method, and, when supported by capacity and delivery evidence, an estimated effort range and responsible role. Otherwise name the missing inputs.
 
 Size near-term packages so a developer or coding agent can execute and review them without rediscovering architecture. Keep distant phases coarser and mark them for decomposition at a named gate. Do not fabricate issue-level detail for work whose design depends on unvalidated earlier results.
 

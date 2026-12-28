@@ -1,109 +1,22 @@
 ---
 name: arch-roadmap
-description: Create or substantially revise two separate, tightly coupled Markdown deliverables—a technical architecture design document and an executable development roadmap. Use when turning product ideas, prior discussions, requirements, codebase findings, feasibility conclusions, remediation findings, or an existing proposal into an implementation-ready system design plus dependency-ordered delivery plan. Trigger for technical architecture documents, system design books, architecture整改方案, phased implementation plans, MVP-to-platform roadmaps, P0/P1 remediation roadmaps, or paired architecture-and-roadmap outputs. Support greenfield products, existing-system refactors, self-hosted services, multi-client applications, AI systems, developer tools, and research or engineering software.
+description: "从需求或整改结论形成技术架构与开发路线图，默认分别交付两份可独立使用、相互追溯的 Markdown。"
 ---
 
-# Write Architecture Roadmap
+# 架构设计与开发路线图
 
-Produce two documents that describe one engineering plan from complementary views: the architecture document defines the target system and its decisions; the roadmap defines the evidence-driven sequence for reaching it. Make each document understandable on its own while maintaining explicit bidirectional traceability between them.
+默认产出 `<project>-technical-architecture.md` 与 `<project>-development-roadmap.md`。前者负责系统决策、契约和边界，后者负责交付顺序与证明方式。两份文件各自可读，使用相对链接互相定位。用户指定的格式、文件名、数量和修订范围优先。仅要求规划时不实施、不改任务平台。
 
-## Core behavior
+## 先定基线
 
-Act as an implementation-minded architect, not a template filler. State conclusions and tradeoffs. Convert vague ideas into bounded responsibilities, contracts, risks, validation methods, and delivery gates. Do not disguise uncertainty as fact or present an unranked catalog of technologies as a decision.
+读取需求、适用项目约束、已有设计、有关实现与已批准决策。区分当前事实、目标、提议与假设。对新项目先确定核心用户、最短有效流程、非目标、数据所有者、部署边界和最大风险。对存量系统还要核对真实入口、历史 ID、兼容目标和迁移起点。
 
-Prefer the simplest architecture that proves the core value and preserves a credible evolution path. Detect premature platformization, distributed-system complexity, speculative abstraction, and ecosystem work that does not reduce an immediate product or technical risk.
+只在缺失信息会改变责任边界、可行性、不可逆代价或顺序时追问。关键外部能力、许可、版本和成本查一手资料及实际限制，附日期与来源。未证实的前提先安排低成本验证，写明结果如何影响后续选择。
 
-Write for two readers at once: a human who must judge whether the plan is sound, and an engineer or coding agent who must be able to implement and test it.
+## 写作和交付
 
-## Non-negotiable delivery contract
-
-The final deliverable is **always two separate Markdown documents**:
-
-1. `<project>-technical-architecture.md`
-2. `<project>-development-roadmap.md`
-
-When the host environment can create downloadable artifacts, you **must create two real `.md` files and provide a download link to each file in the final response**. Do not substitute a combined document, a canvas/page, a code block, a summary, or prose-only output for either file.
-
-If the environment genuinely cannot create or attach downloadable files, fall back to printing the **complete raw Markdown source of both documents directly in the response**, clearly separated and labeled with their intended filenames. In fallback mode, do not abbreviate, summarize, omit sections, or provide only outlines.
-
-This delivery contract applies even when the documents are long. A short chat summary may accompany the deliverables, but it never replaces either Markdown file.
-
-Unless the user explicitly requests a different artifact format, do not convert the primary deliverables to DOCX, PDF, Google Docs, Notion, HTML, or another format.
-
-## Workflow
-
-### 1. Reconstruct the project baseline
-
-Read the current request, supplied files, repository guidance, relevant existing code or documentation, and explicitly referenced prior decisions. When the user expects continuity from earlier discussions, retrieve the relevant personal context before drafting.
-
-Build an internal project ledger containing confirmed decisions and constraints, inferred requirements and their evidence, unresolved decisions that materially affect the design, current-system facts versus target-state proposals, and user, business, operational, security, and delivery constraints.
-
-Apply this precedence when sources conflict: the user's latest explicit instruction; current authoritative project artifacts; previously confirmed decisions that have not been superseded; current primary technical sources; clearly labeled assumptions.
-
-Do not expose the internal ledger as process narration. Reflect it in concise sections named decisions, assumptions, constraints, and open questions.
-
-### 2. Decide whether clarification or research is necessary
-
-Ask only about missing information that could materially change system boundaries, data ownership, security posture, deployment topology, compatibility commitments, cost order of magnitude, or roadmap feasibility and sequence. Otherwise, choose a conservative reasonable default, label it as an assumption, describe its impact and validation method, and proceed.
-
-Research current primary sources when the answer depends on unstable framework behavior, product limits, APIs, licensing, security guidance, deployment constraints, or pricing. Use official documentation for facts; use issue trackers, technical communities, and practitioner reports to discover failure modes and real-world friction. Distinguish confirmed facts, community experience, and architectural inference. Record the information cutoff date and cite sources near affected decisions. Do not browse merely to decorate a design that can be derived from supplied evidence.
-
-### 3. Establish the architecture spine
-
-Before expanding prose, define the product thesis, core value loop, system boundary, primary actors, authoritative data owners, principal domains, critical flows, deployment shape, and highest-risk assumptions.
-
-Assign stable identifiers to important items: `CAP-###` for architecture capabilities, `NFR-###` for non-functional requirements, `ADR-###` for consequential decisions, `RSK-###` for risks, and `RM-<phase>-###` for roadmap work packages. Use identifiers only where they improve traceability; do not turn every paragraph into a ticket.
-
-### 4. Draft the technical architecture design document
-
-Read [architecture-design.md](references/architecture-design.md) completely before drafting. Adapt its coverage to the project rather than blindly emitting every optional section.
-
-Name the file `<project>-technical-architecture.md` unless the user specifies another name. Include a short relationship note linking to the roadmap filename. Make decisions concrete enough to guide implementation: define domain boundaries, ownership, contracts, state transitions, failure behavior, security boundaries, deployment assumptions, observability, and verification strategy.
-
-For important technical choices, recommend one primary solution and retain at most one genuinely useful alternative. Default toward mature, maintainable, low-operations technology, open standards, self-hostability, and migration freedom when project constraints do not dictate otherwise. Prefer a modular monolith until independent scaling, security or failure isolation, or real team ownership justifies separate services. Explain selection reasons, rejected alternatives, accepted cost, and reconsideration triggers.
-
-Use Mermaid only when topology, hierarchy, or event order is materially clearer visually. Use tables for exact mappings, contracts, comparisons, and traceability. Keep explanatory reasoning in prose.
-
-### 5. Draft the development roadmap
-
-Read [development-roadmap.md](references/development-roadmap.md) completely before drafting. Derive work from the architecture and its risks rather than independently restating a feature wishlist.
-
-Name the file `<project>-development-roadmap.md` unless the user specifies another name. Include a short relationship note linking to the architecture filename. Order work by dependencies, risk retirement, and proof of core value. Decompose near-term work to an engineer- or agent-executable level; keep distant work at milestone level until earlier evidence gates pass. Express estimates as ranges with stated staffing, scope, and uncertainty assumptions.
-
-For remediation-heavy requests, apply the P0/P1/P2/P3 problem-card rules in the roadmap reference. Promote structural issues such as unbounded waits, missing failure containment, unsafe resource handling, or architecture-blocking oversized modules to P0 when evidence shows they threaten system stability or make safe iteration impractical.
-
-### 6. Couple and reconcile both documents
-
-Read [coupling-and-quality.md](references/coupling-and-quality.md) completely. Add a roadmap mapping table to the architecture document and an architecture coverage table to the roadmap document.
-
-Ensure every committed architecture capability has one of three roadmap states: scheduled, explicitly deferred with rationale and activation trigger, or already implemented with verification evidence. Ensure every roadmap work package maps to a capability, NFR, risk, migration need, or evidence-gathering objective.
-
-Revise both documents together when a late decision changes boundaries, contracts, sequencing, or acceptance criteria. Never silently repair only one side.
-
-### 7. Validate and deliver
-
-Run the quality gates in [coupling-and-quality.md](references/coupling-and-quality.md). Verify filenames, relative links, identifiers, mappings, terminology, dependency order, acceptance criteria, and the absence of contradictory decisions.
-
-Then enforce the non-negotiable delivery contract:
-
-- Produce exactly two primary Markdown deliverables: the technical architecture document and the development roadmap.
-- When file creation is supported, write both documents to real `.md` files and provide a separate download link for each in the final response.
-- Never replace the two files with one combined Markdown file or with inline prose.
-- If downloadable file creation is genuinely unavailable, output the complete raw Markdown of both documents directly in the response, each under its intended filename. This is the only default fallback.
-- A concise summary may follow the two file links or the raw-Markdown fallback, but the summary is secondary and must not replace the documents.
-
-Save files in the user-requested location when one is provided; otherwise follow the host environment's normal artifact-saving policy. In the final response, ensure both deliverables are present before mentioning the central architecture decision, first executable phase, or assumptions needing confirmation.
-
-## Revision behavior
-
-When revising existing documents, preserve valid project-specific content, identifiers, and confirmed decisions. Report meaningful changes in the documents themselves through a concise revision note or decision log; do not append a generic changelog file.
-
-If only one paired document is supplied, reconstruct the missing counterpart from available evidence and flag unverified mappings. If the user asks to change only one document, update it and identify corresponding changes the other document now requires; edit both only when the request authorizes changes to both.
-
-## Output language and depth
-
-Follow the user's requested language; otherwise use the language of the request. Use precise, direct technical prose. Lead sections with the decision or outcome, then provide rationale and implementation detail.
-
-Default to implementation-level detail with progressive depth. Specify core flows down to module responsibility, data ownership, API or event contract, representative schema, state transition, failure model, timeout and retry behavior, concurrency and idempotency, authorization boundary, deployment, observability, testing, and rollback where relevant. Keep secondary and distant capabilities at boundary, dependency, and evolution-trigger level. Do not enforce an arbitrary word count; stop when the design can guide implementation without irrelevant enterprise filler.
-
-Avoid generic claims such as “ensure scalability,” “use microservices,” “add caching,” or “improve security” without specifying the applicable boundary, mechanism, trigger, and verification method.
+1. 起草架构时读[架构指南](references/architecture-design.md)。先给主方案和取舍。用关键业务路径解释模块、数据与接口、状态迁移、信任边界、失败隔离、运维和恢复。先考虑现有机制或简单部署，独立拆分要有具体负载、归属或隔离依据。
+2. 起草路线时读[路线图指南](references/development-roadmap.md)。按真实依赖和风险排序，先验证关键假设，再完成能给用户带来价值的最小闭环。近期任务写到可实施、能检验正反结果，远期保留触发条件。整改沿用问题优先级和证据。缺资源或历史依据时不给虚构估时。
+3. 按[交叉核对清单](references/coupling-and-quality.md)核对 ID、术语、链接、依赖、验收和回退。每项已承诺能力对应计划任务、已有实现证据或明确的延期理由与重启条件。每个任务可反查架构依据、风险或验证目标。沿用已有编号，防止孤立项、自依赖和循环。
+4. 修订保留有效内容和原有 ID。若只授权编辑一份，指出另一份需同步的差异。只有一份输入且要求成对交付时，依据现有材料补齐另一份，标出未验证的映射。
+5. 检查实际文件及链接。默认给出两份可打开的 Markdown 和首阶段目标。无法创建文件时按文件名分别提供完整 Markdown。仅对实际完成的检查报告结果。

@@ -1,32 +1,11 @@
-# Final UI/UX QA
+# 操作验收
 
-Read `../../references/quality-bar.md` and `../../references/component-regression.md`.
+对照[质量要求](quality-bar.md)。涉及共享组件时核对[回归范围](component-regression.md)。只在适用时展开[复杂选择与动态布局检查](UI-Design-manual.md)。
 
-## Verify
+1. 实际运行代表性的主路径和关键失败路径。主要操作检查初始、处理中、成功、失败、取消、重试及返回后的数据、状态和焦点。对照目标设计与产品语义。
+2. 展开受影响的二三级页面、菜单、面板、弹窗及折叠区，验证真实尺寸、边界数据、长文本和空结果。大集合多选验证筛选、翻页和重排后选择不丢失，能核对和撤回。
+3. 验证切换、异步加载、交互反馈和局部更新全过程的位置稳定。确保用户准备点击的目标不会突然移走。意外位移须修复并在相同条件复验。
+4. 在目标宽度和缩放下检查可读性、语义、对比度、非颜色提示、可见焦点、键盘顺序、触屏和减少动态效果。检查被影响的其他使用位置。按项目运行必要的静态、构建和行为测试。
+5. 报告实测环境和证据，区分视觉、交互、无障碍、性能及数据。无法实测就说明缺口。截图不能替代操作或证明全面合规。
 
-1. Primary user task works end to end.
-2. Relevant alternate/failure/empty/loading/disabled/success states work.
-3. Rendered UI matches the approved target/preview in structure and intent.
-4. Visual hierarchy, spacing, typography, color/state communication, and density are coherent.
-5. Keyboard/focus basics and semantic/accessibility concerns are checked.
-6. Representative desktop/mobile widths behave correctly where applicable.
-7. Affected shared-component consumers are checked.
-8. No unintended navigation/data/product behavior changed.
-9. Framework-specific tests/lint/typecheck/build are run when appropriate and discoverable.
-10. Frontend performance issues introduced by the change are addressed if meaningful.
-
-## Bounded loop
-
-- Pass 1: inspect, test, fix concrete issues.
-- Pass 2: confirmation only.
-- Continue only for a concrete unresolved blocker.
-
-## Output
-Report:
-
-- what was verified;
-- what was fixed;
-- remaining known issues/limits;
-- ship/readiness status for the requested scope.
-
-Do not use QA as permission for a late redesign.
+可选美化通常一轮。已知功能、安全、无障碍或布局问题需要修复并复验，不受打磨轮次限制。审计任务给出复现与建议，不直接改动产品。

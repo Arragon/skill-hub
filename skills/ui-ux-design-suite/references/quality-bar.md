@@ -24,7 +24,7 @@ Use this as a final reasoning checklist, not as a mandate to optimize every dime
 - Interactive elements have clear affordances and states.
 - Keyboard/focus behavior is coherent.
 - Motion is purposeful, interruptible where needed, and supports reduced motion.
-- Loading does not cause unnecessary layout instability.
+- During navigation, loading, feedback and partial updates, verify that stable targets stay put through intermediate frames. Fix and recheck unintended movement.
 
 ## System coherence
 
